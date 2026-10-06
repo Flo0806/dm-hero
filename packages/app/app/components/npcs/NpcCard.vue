@@ -79,7 +79,7 @@
     <v-card-text class="pt-0 pb-3" style="flex-grow: 0">
       <div class="npc-description">
         <p v-if="npc.description" class="text-body-medium text-medium-emphasis mb-0">
-          {{ npc.description }}
+          <SharedMentionText :text="npc.description" plain />
         </p>
         <p v-else class="text-body-medium text-disabled mb-0 font-italic">
           {{ $t('common.noDescription') }}
