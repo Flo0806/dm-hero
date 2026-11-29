@@ -125,7 +125,17 @@ const form = ref({
 })
 
 const locationSearch = ref('')
-const locationOptions = ref<Array<{ id: number, name: string, image_url?: string }>>([])
+interface LocationOption {
+  id: number
+  name: string
+  image_url?: string
+  archived_at?: string | null
+}
+
+// Everything loaded so far. What the field offers follows the archive toggle;
+// an archived location stays only while it is the selected one.
+const loadedLocations = ref<LocationOption[]>([])
+const locationOptions = computed(() => entitiesStore.withoutArchived(loadedLocations.value, form.value.locationId))
 const searchLoading = ref(false)
 const saving = ref(false)
 const deleting = ref(false)
@@ -160,7 +170,7 @@ watch(() => props.show, async (val) => {
       form.value.color = props.area.color || ''
       // Load the location name for display
       if (props.area.location_name) {
-        locationOptions.value = [{
+        loadedLocations.value = [{
           id: props.area.location_id,
           name: props.area.location_name,
           image_url: props.area.location_image_url || undefined,
@@ -174,18 +184,17 @@ watch(() => props.show, async (val) => {
         radius: 5,
         color: '',
       }
-      locationOptions.value = []
+      loadedLocations.value = []
       // Load initial locations
       await loadLocations()
     }
   }
 })
 
-/** Results as the archive toggle wants them, plus the selected location - it may be archived or not among the results */
-function withSelected(results: Array<{ id: number, name: string, image_url?: string, archived_at?: string | null }>) {
-  const options = entitiesStore.withoutArchived(results, form.value.locationId)
-  const selected = locationOptions.value.find(l => l.id === form.value.locationId)
-  return !selected || options.some(l => l.id === selected.id) ? options : [selected, ...options]
+/** The results plus the selected location, which a search may not return */
+function withSelected(results: LocationOption[]) {
+  const selected = loadedLocations.value.find(l => l.id === form.value.locationId)
+  return !selected || results.some(l => l.id === selected.id) ? results : [selected, ...results]
 }
 
 // Load locations without search (initial load)
@@ -194,13 +203,13 @@ async function loadLocations() {
 
   searchLoading.value = true
   try {
-    const results = await $fetch<Array<{ id: number, name: string, image_url?: string, archived_at?: string | null }>>('/api/locations', {
+    const results = await $fetch<LocationOption[]>('/api/locations', {
       query: {
         campaignId: activeCampaignId.value,
         limit: 50,
       },
     })
-    locationOptions.value = withSelected(results)
+    loadedLocations.value = withSelected(results)
   }
   catch (error) {
     console.error('Failed to load locations:', error)
@@ -215,14 +224,14 @@ async function searchLocations(query: string) {
 
   searchLoading.value = true
   try {
-    const results = await $fetch<Array<{ id: number, name: string, image_url?: string, archived_at?: string | null }>>('/api/locations', {
+    const results = await $fetch<LocationOption[]>('/api/locations', {
       query: {
         campaignId: activeCampaignId.value,
         search: query,
         limit: 20,
       },
     })
-    locationOptions.value = withSelected(results)
+    loadedLocations.value = withSelected(results)
   }
   catch (error) {
     console.error('Failed to search locations:', error)

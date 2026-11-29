@@ -41,6 +41,6 @@ describe('global search', () => {
     expect(results.find(r => r.name.endsWith('archived'))?.archived_at).toBe('2026-10-01 12:00:00')
     const active = results.find(r => r.name.endsWith('active'))
     expect(active).toBeDefined()
-    expect(active!.archived_at ?? null).toBeNull()
+    expect(active!.archived_at).toBeNull()
   })
 })

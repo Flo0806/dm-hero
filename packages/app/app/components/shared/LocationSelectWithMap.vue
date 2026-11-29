@@ -104,7 +104,10 @@ const activeCampaignId = computed(() => campaignStore.activeCampaignId)
 // Location selection
 const selectedLocationId = ref<number | null>(props.modelValue)
 const locationSearch = ref('')
-const locationOptions = ref<LocationOption[]>([])
+// Everything loaded so far. What the field offers follows the archive toggle;
+// an archived location stays only while it is the selected one.
+const loadedLocations = ref<LocationOption[]>([])
+const locationOptions = computed(() => entitiesStore.withoutArchived(loadedLocations.value, selectedLocationId.value))
 const searchLoading = ref(false)
 
 // Map sync
@@ -151,11 +154,10 @@ async function loadMaps() {
   }
 }
 
-/** Results as the archive toggle wants them, plus the selected location - it may be archived or not among the results */
+/** The results plus the selected location, which a search may not return */
 function withSelected(results: LocationOption[]) {
-  const options = entitiesStore.withoutArchived(results, props.modelValue)
-  const selected = locationOptions.value.find(l => l.id === props.modelValue)
-  return !selected || options.some(l => l.id === selected.id) ? options : [selected, ...options]
+  const selected = loadedLocations.value.find(l => l.id === selectedLocationId.value)
+  return !selected || results.some(l => l.id === selected.id) ? results : [selected, ...results]
 }
 
 async function loadLocations() {
@@ -169,7 +171,7 @@ async function loadLocations() {
         limit: 50,
       },
     })
-    locationOptions.value = withSelected(results)
+    loadedLocations.value = withSelected(results)
   }
   catch (error) {
     console.error('Failed to load locations:', error)
@@ -183,8 +185,8 @@ async function loadLocationDetails(locationId: number) {
   try {
     const location = await $fetch<LocationOption>(`/api/locations/${locationId}`)
     // Make sure this location is in the options
-    if (!locationOptions.value.find(l => l.id === locationId)) {
-      locationOptions.value = [location, ...locationOptions.value]
+    if (!loadedLocations.value.find(l => l.id === locationId)) {
+      loadedLocations.value = [location, ...loadedLocations.value]
     }
   }
   catch (error) {
@@ -204,7 +206,7 @@ async function searchLocations(query: string) {
         limit: 20,
       },
     })
-    locationOptions.value = withSelected(results)
+    loadedLocations.value = withSelected(results)
   }
   catch (error) {
     console.error('Failed to search locations:', error)

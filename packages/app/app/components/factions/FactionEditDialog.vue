@@ -128,7 +128,7 @@
                 <v-col cols="12" md="6">
                   <v-select
                     v-model="form.leaderId"
-                    :items="availableNpcs"
+                    :items="leaderOptions"
                     item-title="name"
                     item-value="id"
                     :label="$t('factions.leader')"
@@ -322,7 +322,7 @@
               <v-col cols="12" md="6">
                 <v-select
                   v-model="form.leaderId"
-                  :items="availableNpcs"
+                  :items="leaderOptions"
                   item-title="name"
                   item-value="id"
                   :label="$t('factions.leader')"
@@ -621,12 +621,14 @@ const factionAlignments = computed(() =>
 // ============================================================================
 // Computed: Available entities from store (sorted alphabetically)
 // ============================================================================
-// An archived leader that is already set stays in the list
-const availableNpcs = computed(() =>
-  entitiesStore.withoutArchived(entitiesStore.npcs, form.value.leaderId)
+const npcOptions = (keepId?: number | null) =>
+  entitiesStore.withoutArchived(entitiesStore.npcs, keepId)
     .map(n => ({ id: n.id, name: n.name, image_url: n.image_url }))
-    .sort((a, b) => a.name.localeCompare(b.name)),
-)
+    .sort((a, b) => a.name.localeCompare(b.name))
+
+const availableNpcs = computed(() => npcOptions())
+// An archived leader that is already set stays in the leader field
+const leaderOptions = computed(() => npcOptions(form.value.leaderId))
 
 const availableLocations = computed(() =>
   entitiesStore.activeLocations
