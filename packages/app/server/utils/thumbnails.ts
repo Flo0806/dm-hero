@@ -4,8 +4,12 @@ import { dirname, join } from 'node:path'
 import sharp from 'sharp'
 import { THUMB_SIZES, type ThumbSize } from '~~/types/uploads'
 
-/** Image types sharp can shrink (gif stays original: it may be animated) */
-export const THUMB_SOURCE = /\.(png|jpe?g|webp)$/i
+/**
+ * Whether an upload gets a preview: images sharp can shrink (gif stays original,
+ * it may be animated), never a preview itself - that would nest without end.
+ */
+export const canThumbnail = (filename: string) =>
+  /\.(png|jpe?g|webp)$/i.test(filename) && !/^\.thumbs[\\/]/i.test(filename)
 
 /**
  * Path of a smaller webp of an upload, created on first use under

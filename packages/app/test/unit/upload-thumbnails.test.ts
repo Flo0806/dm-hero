@@ -58,6 +58,14 @@ describe('upload thumbnails', () => {
     expect((await sharp((await serve('/uploads/portrait.png?size=9999'))!).metadata()).width).toBe(1024)
   })
 
+  it('never makes a preview of a preview', async () => {
+    await serve('/uploads/portrait.png?size=avatar')
+    const body = await serve('/uploads/.thumbs/avatar/portrait.png.webp?size=card')
+    // The preview itself, unchanged - and no nested cache file
+    expect((await sharp(body!).metadata()).width).toBe(160)
+    expect(existsSync(join(uploadDir, '.thumbs', 'card', '.thumbs'))).toBe(false)
+  })
+
   it('leaves files that are not images untouched', async () => {
     writeFileSync(join(uploadDir, 'handout.pdf'), '%PDF-1.4 test')
     expect((await serve('/uploads/handout.pdf?size=avatar'))!.toString()).toBe('%PDF-1.4 test')

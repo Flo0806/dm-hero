@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { stat } from 'node:fs/promises'
 import { createReadStream } from 'node:fs'
 import { getUploadPath } from '../utils/paths'
-import { ensureThumbnail, THUMB_SOURCE } from '../utils/thumbnails'
+import { canThumbnail, ensureThumbnail } from '../utils/thumbnails'
 import { isThumbSize } from '~~/types/uploads'
 
 /**
@@ -71,7 +71,7 @@ export default defineEventHandler(async (event) => {
 
     // ?size=avatar|card: a small webp for lists instead of the full image
     const size = url.searchParams.get('size')
-    if (isThumbSize(size) && THUMB_SOURCE.test(filename)) {
+    if (isThumbSize(size) && canThumbnail(filename)) {
       try {
         const thumb = await ensureThumbnail(uploadsDir, filename, size)
         setHeader(event, 'Content-Type', 'image/webp')
