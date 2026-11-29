@@ -28,6 +28,12 @@ describe('entities store - withoutArchived', () => {
     expect(store.withoutArchived(results).map(e => e.id)).toEqual([1, 3])
   })
 
+  it('keeps the one archived entity a field already holds, so it shows its name', () => {
+    const store = useEntitiesStore()
+    expect(store.withoutArchived(results, 2).map(e => e.id)).toEqual([1, 2, 3])
+    expect(store.withoutArchived(results, null).map(e => e.id)).toEqual([1, 3])
+  })
+
   it('keeps archived entities when the toggle is on', () => {
     const store = useEntitiesStore()
     store.showArchived = true

@@ -434,10 +434,9 @@ const availableLore = computed(() => {
 const availableParentLocations = computed(() => {
   if (!entitiesStore.locations) return []
   // Without this location (no circular reference). An archived parent that is
-  // already set stays in the list, or the field would show its bare id.
-  return entitiesStore.locations
+  // already set stays in the list.
+  return entitiesStore.withoutArchived(entitiesStore.locations, form.value.parentLocationId)
     .filter(loc => loc.id !== location.value?.id)
-    .filter(loc => entitiesStore.showArchived || !loc.archived_at || loc.id === form.value.parentLocationId)
     .sort((a, b) => a.name.localeCompare(b.name))
 })
 

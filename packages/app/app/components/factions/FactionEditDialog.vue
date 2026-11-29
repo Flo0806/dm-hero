@@ -621,8 +621,9 @@ const factionAlignments = computed(() =>
 // ============================================================================
 // Computed: Available entities from store (sorted alphabetically)
 // ============================================================================
+// An archived leader that is already set stays in the list
 const availableNpcs = computed(() =>
-  entitiesStore.activeNpcs
+  entitiesStore.withoutArchived(entitiesStore.npcs, form.value.leaderId)
     .map(n => ({ id: n.id, name: n.name, image_url: n.image_url }))
     .sort((a, b) => a.name.localeCompare(b.name)),
 )

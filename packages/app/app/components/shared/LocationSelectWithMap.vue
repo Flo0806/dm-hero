@@ -151,6 +151,13 @@ async function loadMaps() {
   }
 }
 
+/** Results as the archive toggle wants them, plus the selected location - it may be archived or not among the results */
+function withSelected(results: LocationOption[]) {
+  const options = entitiesStore.withoutArchived(results, props.modelValue)
+  const selected = locationOptions.value.find(l => l.id === props.modelValue)
+  return !selected || options.some(l => l.id === selected.id) ? options : [selected, ...options]
+}
+
 async function loadLocations() {
   if (!activeCampaignId.value) return
 
@@ -162,7 +169,7 @@ async function loadLocations() {
         limit: 50,
       },
     })
-    locationOptions.value = entitiesStore.withoutArchived(results)
+    locationOptions.value = withSelected(results)
   }
   catch (error) {
     console.error('Failed to load locations:', error)
@@ -197,7 +204,7 @@ async function searchLocations(query: string) {
         limit: 20,
       },
     })
-    locationOptions.value = entitiesStore.withoutArchived(results)
+    locationOptions.value = withSelected(results)
   }
   catch (error) {
     console.error('Failed to search locations:', error)

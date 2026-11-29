@@ -28,9 +28,13 @@ interface Location {
   archived_at?: string | null
 }
 
-/** A list as the archive toggle wants it: without archived entities unless they are shown */
-function visible<T extends { archived_at?: string | null }>(state: { showArchived: boolean }, list: T[]): T[] {
-  return state.showArchived ? list : list.filter(e => !e.archived_at)
+/**
+ * A list as the archive toggle wants it: without archived entities unless they are
+ * shown. `keepId` is the entity a field already holds - it stays, or the field
+ * would show its bare id.
+ */
+function visible<T extends { id?: number, archived_at?: string | null }>(state: { showArchived: boolean }, list: T[], keepId?: number | null): T[] {
+  return state.showArchived ? list : list.filter(e => !e.archived_at || (keepId != null && e.id === keepId))
 }
 
 export const useEntitiesStore = defineStore('entities', {
@@ -88,7 +92,7 @@ export const useEntitiesStore = defineStore('entities', {
     activePlayers: state => visible(state, state.players),
 
     // Apply the archive toggle to any list (e.g. search results from the API)
-    withoutArchived: state => <T extends { archived_at?: string | null }>(list: T[]): T[] => visible(state, list),
+    withoutArchived: state => <T extends { id?: number, archived_at?: string | null }>(list: T[], keepId?: number | null): T[] => visible(state, list, keepId),
 
     // Folder count respecting the archive toggle. Falls back to the server count
     // (which includes archived entities) while the entity list isn't loaded yet.

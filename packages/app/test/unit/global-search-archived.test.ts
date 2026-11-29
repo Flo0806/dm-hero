@@ -39,6 +39,8 @@ describe('global search', () => {
     const results = (await search({ node: { req: { headers: {} } } })).filter(r => r.type === type)
 
     expect(results.find(r => r.name.endsWith('archived'))?.archived_at).toBe('2026-10-01 12:00:00')
-    expect(results.find(r => r.name.endsWith('active'))?.archived_at ?? null).toBeNull()
+    const active = results.find(r => r.name.endsWith('active'))
+    expect(active).toBeDefined()
+    expect(active!.archived_at ?? null).toBeNull()
   })
 })

@@ -181,6 +181,13 @@ watch(() => props.show, async (val) => {
   }
 })
 
+/** Results as the archive toggle wants them, plus the selected location - it may be archived or not among the results */
+function withSelected(results: Array<{ id: number, name: string, image_url?: string, archived_at?: string | null }>) {
+  const options = entitiesStore.withoutArchived(results, form.value.locationId)
+  const selected = locationOptions.value.find(l => l.id === form.value.locationId)
+  return !selected || options.some(l => l.id === selected.id) ? options : [selected, ...options]
+}
+
 // Load locations without search (initial load)
 async function loadLocations() {
   if (!activeCampaignId.value) return
@@ -193,7 +200,7 @@ async function loadLocations() {
         limit: 50,
       },
     })
-    locationOptions.value = entitiesStore.withoutArchived(results)
+    locationOptions.value = withSelected(results)
   }
   catch (error) {
     console.error('Failed to load locations:', error)
@@ -215,7 +222,7 @@ async function searchLocations(query: string) {
         limit: 20,
       },
     })
-    locationOptions.value = entitiesStore.withoutArchived(results)
+    locationOptions.value = withSelected(results)
   }
   catch (error) {
     console.error('Failed to search locations:', error)
