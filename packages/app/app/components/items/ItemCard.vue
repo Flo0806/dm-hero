@@ -28,7 +28,7 @@
         :style="item.image_url ? 'cursor: pointer;' : ''"
         @click.stop="item.image_url ? openImagePreview() : null"
       >
-        <v-img v-if="item.image_url" :src="`/uploads/${item.image_url}`" cover />
+        <v-img v-if="item.image_url" :src="uploadUrl(item.image_url, 'avatar')" cover />
         <v-icon v-else icon="mdi-sword" size="40" color="grey" />
       </v-avatar>
 

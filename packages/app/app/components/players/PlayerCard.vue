@@ -28,7 +28,7 @@
         :style="player.image_url ? 'cursor: pointer;' : ''"
         @click.stop="player.image_url ? openImagePreview() : null"
       >
-        <v-img v-if="player.image_url" :src="`/uploads/${player.image_url}`" cover />
+        <v-img v-if="player.image_url" :src="uploadUrl(player.image_url, 'avatar')" cover />
         <v-icon v-else icon="mdi-account-star" size="40" color="grey" />
       </v-avatar>
 

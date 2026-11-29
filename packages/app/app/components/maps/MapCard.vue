@@ -1,7 +1,7 @@
 <template>
   <v-card hover class="map-card" @click="$emit('open', map)">
     <v-img
-      :src="`/uploads/${map.image_url}`"
+      :src="uploadUrl(map.image_url, 'card')"
       height="200"
       cover
       class="bg-grey-darken-3"

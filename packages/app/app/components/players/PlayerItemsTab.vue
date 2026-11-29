@@ -7,7 +7,7 @@
       <v-list-item v-for="item in items" :key="item.relation_id" class="mb-2" border>
         <template #prepend>
           <v-avatar v-if="item.image_url" size="48" rounded="lg" class="mr-3">
-            <v-img :src="`/uploads/${item.image_url}`" />
+            <v-img :src="uploadUrl(item.image_url, 'avatar')" />
           </v-avatar>
           <v-avatar v-else size="48" rounded="lg" class="mr-3" color="surface-variant">
             <v-icon :icon="getItemTypeIcon(item.metadata?.type)" />

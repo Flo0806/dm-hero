@@ -22,7 +22,7 @@
         <v-list-item v-bind="itemProps">
           <template #prepend>
             <v-avatar size="32" color="#8B7355">
-              <v-img v-if="internalItem.raw.image_url" :src="`/uploads/${internalItem.raw.image_url}`" />
+              <v-img v-if="internalItem.raw.image_url" :src="uploadUrl(internalItem.raw.image_url, 'avatar')" />
               <v-icon v-else icon="mdi-map-marker" size="small" />
             </v-avatar>
           </template>

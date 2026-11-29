@@ -16,7 +16,7 @@
         <div class="combat-tile__image">
           <v-img
             v-if="participant.entity_image"
-            :src="`/uploads/${participant.entity_image}`"
+            :src="uploadUrl(participant.entity_image, 'card')"
             cover
             class="rounded"
           />
@@ -67,7 +67,7 @@
       <v-card-text>
         <div class="d-flex align-center ga-3 mb-3">
           <v-avatar :color="getAvatarColor(activeParticipant.entity_type)" size="48">
-            <v-img v-if="activeParticipant.entity_image" :src="`/uploads/${activeParticipant.entity_image}`" />
+            <v-img v-if="activeParticipant.entity_image" :src="uploadUrl(activeParticipant.entity_image, 'avatar')" />
             <v-icon v-else>{{ getEntityIcon(activeParticipant.entity_type) }}</v-icon>
           </v-avatar>
           <div>

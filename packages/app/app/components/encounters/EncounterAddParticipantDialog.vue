@@ -43,7 +43,7 @@
           >
             <template #prepend>
               <v-avatar :color="selectedType === 'Player' ? 'cyan-lighten-4' : 'blue-lighten-4'" size="36">
-                <v-img v-if="entity.image_url" :src="`/uploads/${entity.image_url}`" />
+                <v-img v-if="entity.image_url" :src="uploadUrl(entity.image_url, 'avatar')" />
                 <v-icon v-else size="20">{{ selectedType === 'Player' ? 'mdi-account-star' : 'mdi-account' }}</v-icon>
               </v-avatar>
             </template>

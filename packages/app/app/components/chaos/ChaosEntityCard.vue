@@ -37,7 +37,7 @@
     <!-- Entity Image or Icon -->
     <div class="chaos-entity-card__avatar">
       <v-avatar v-if="entity.image_url" :size="isCenter ? 80 : 56">
-        <v-img :src="`/uploads/${entity.image_url}`" cover />
+        <v-img :src="uploadUrl(entity.image_url, 'avatar')" cover />
       </v-avatar>
       <v-avatar v-else :size="isCenter ? 80 : 56" :color="entityType?.color || 'grey'">
         <v-icon :size="isCenter ? 40 : 28" color="white">

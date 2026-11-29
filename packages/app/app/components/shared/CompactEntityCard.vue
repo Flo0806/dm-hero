@@ -14,7 +14,7 @@
       rounded="lg"
       class="flex-shrink-0"
     >
-      <v-img v-if="entity.image_url" :src="`/uploads/${entity.image_url}`" cover />
+      <v-img v-if="entity.image_url" :src="uploadUrl(entity.image_url, 'avatar')" cover />
       <v-icon v-else :icon="fallbackIcon" size="18" color="grey" />
     </v-avatar>
 

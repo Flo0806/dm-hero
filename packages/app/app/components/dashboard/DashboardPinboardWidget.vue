@@ -27,7 +27,7 @@
               <!-- Regular entities use image or type icon -->
               <template v-else>
                 <v-avatar size="36" :color="pin.image_url ? undefined : getTypeColor(pin.type)">
-                  <v-img v-if="pin.image_url" :src="`/uploads/${pin.image_url}`" cover />
+                  <v-img v-if="pin.image_url" :src="uploadUrl(pin.image_url, 'avatar')" cover />
                   <v-icon v-else :icon="getTypeIcon(pin.type)" size="20" />
                 </v-avatar>
                 <v-avatar v-if="pin.image_url" size="16" :color="getTypeColor(pin.type)" class="type-badge">

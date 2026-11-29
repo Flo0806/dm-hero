@@ -28,7 +28,7 @@
         :style="lore.image_url ? 'cursor: pointer;' : ''"
         @click.stop="lore.image_url ? openImagePreview() : null"
       >
-        <v-img v-if="lore.image_url" :src="`/uploads/${lore.image_url}`" cover />
+        <v-img v-if="lore.image_url" :src="uploadUrl(lore.image_url, 'avatar')" cover />
         <v-icon v-else icon="mdi-book-open-variant" size="40" color="grey" />
       </v-avatar>
 

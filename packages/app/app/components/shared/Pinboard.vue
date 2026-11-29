@@ -202,7 +202,7 @@ defineExpose({
                   </v-icon>
                 </template>
                 <v-avatar v-if="pin.image_url" start size="20" class="ml-n1">
-                  <v-img :src="`/uploads/${pin.image_url}`" cover />
+                  <v-img :src="uploadUrl(pin.image_url, 'avatar')" cover />
                 </v-avatar>
                 <v-icon
                   v-else

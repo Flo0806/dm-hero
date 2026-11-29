@@ -211,7 +211,7 @@
             class="story-thumb"
             @click="previewImage = `/uploads/${img.image_url}`"
           >
-            <v-img :src="`/uploads/${img.image_url}`" cover />
+            <v-img :src="uploadUrl(img.image_url, 'avatar')" cover />
           </v-avatar>
           <v-chip v-if="images.length > 6" size="small" @click="dialog = 'image'">
             +{{ images.length - 6 }}
