@@ -49,21 +49,24 @@
     >
       <template #contents>
         <v-row v-if="factionsInOpenFolder.length > 0">
-          <v-col v-for="faction in factionsInOpenFolder" :key="faction.id" cols="12" md="6" lg="4">
-            <FactionCard
-              :faction="faction"
-              @view="viewFaction"
-              @edit="editFaction"
-              @download="(f: Faction) => downloadImage(`/uploads/${f.image_url}`, f.name)"
-              @archive="archiveEntity"
-              @delete="deleteFaction"
-              @chaos="openChaosGraph"
-              @open-group="openGroupPreview"
-              @open-tab="openFactionTab"
-              @create-group="groupCreate.open"
-              @moved="onFactionMoved"
-              @move-error="onFactionMoveError"
-            />
+          <v-col v-for="faction in factionsInOpenFolder" :id="`faction-${faction.id}`" :key="faction.id" cols="12" md="6" lg="4">
+            <!-- Rendered once it comes near the screen -->
+            <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+              <FactionCard
+                :faction="faction"
+                @view="viewFaction"
+                @edit="editFaction"
+                @download="(f: Faction) => downloadImage(`/uploads/${f.image_url}`, f.name)"
+                @archive="archiveEntity"
+                @delete="deleteFaction"
+                @chaos="openChaosGraph"
+                @open-group="openGroupPreview"
+                @open-tab="openFactionTab"
+                @create-group="groupCreate.open"
+                @moved="onFactionMoved"
+                @move-error="onFactionMoveError"
+              />
+            </v-lazy>
           </v-col>
         </v-row>
         <div v-else class="text-center text-medium-emphasis py-6">
@@ -124,22 +127,25 @@
       <!-- Faction Cards -->
       <v-row>
         <TransitionGroup tag="div" name="card-move-out" class="card-grid-contents">
-          <v-col v-for="faction in filteredFactions" :key="faction.id" cols="12" md="6" lg="4">
-            <FactionCard
-              :faction="faction"
-              :is-highlighted="highlightedId === faction.id"
-              @view="viewFaction"
-              @edit="editFaction"
-              @download="(f) => downloadImage(`/uploads/${f.image_url}`, f.name)"
-              @archive="archiveEntity"
-              @delete="deleteFaction"
-              @chaos="openChaosGraph"
-              @open-group="openGroupPreview"
-              @open-tab="openFactionTab"
-              @create-group="groupCreate.open"
-              @moved="onFactionMoved"
-              @move-error="onFactionMoveError"
-            />
+          <v-col v-for="faction in filteredFactions" :id="`faction-${faction.id}`" :key="faction.id" cols="12" md="6" lg="4">
+            <!-- Rendered once it comes near the screen -->
+            <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+              <FactionCard
+                :faction="faction"
+                :is-highlighted="highlightedId === faction.id"
+                @view="viewFaction"
+                @edit="editFaction"
+                @download="(f) => downloadImage(`/uploads/${f.image_url}`, f.name)"
+                @archive="archiveEntity"
+                @delete="deleteFaction"
+                @chaos="openChaosGraph"
+                @open-group="openGroupPreview"
+                @open-tab="openFactionTab"
+                @create-group="groupCreate.open"
+                @moved="onFactionMoved"
+                @move-error="onFactionMoveError"
+              />
+            </v-lazy>
           </v-col>
         </TransitionGroup>
       </v-row>

@@ -53,22 +53,25 @@
     >
       <template #contents>
         <v-row v-if="npcsInOpenFolder.length > 0">
-          <v-col v-for="npc in npcsInOpenFolder" :key="npc.id" cols="12" md="6" lg="4">
-            <NpcCard
-              :npc="npc"
-              :races="races"
-              :classes="classes"
-              @view="viewNpc"
-              @edit="editNpc"
-              @download="(npc: NPC) => downloadImage(`/uploads/${npc.image_url}`, npc.name)"
-              @archive="archiveNpc"
-              @delete="deleteNpc"
-              @open-group="openGroupPreview"
-              @open-tab="openNpcTab"
-              @create-group="groupCreate.open"
-              @moved="onNpcMoved"
-              @move-error="onNpcMoveError"
-            />
+          <v-col v-for="npc in npcsInOpenFolder" :id="`npc-${npc.id}`" :key="npc.id" cols="12" md="6" lg="4">
+            <!-- Rendered once it comes near the screen -->
+            <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+              <NpcCard
+                :npc="npc"
+                :races="races"
+                :classes="classes"
+                @view="viewNpc"
+                @edit="editNpc"
+                @download="(npc: NPC) => downloadImage(`/uploads/${npc.image_url}`, npc.name)"
+                @archive="archiveNpc"
+                @delete="deleteNpc"
+                @open-group="openGroupPreview"
+                @open-tab="openNpcTab"
+                @create-group="groupCreate.open"
+                @moved="onNpcMoved"
+                @move-error="onNpcMoveError"
+              />
+            </v-lazy>
           </v-col>
         </v-row>
         <div v-else class="text-center text-medium-emphasis py-6">
@@ -139,23 +142,26 @@
            keeps Vuetify's row/col grid layout intact). -->
       <v-row>
         <TransitionGroup tag="div" name="card-move-out" class="card-grid-contents">
-          <v-col v-for="npc in filteredNpcs" :key="npc.id" cols="12" md="6" lg="4">
-            <NpcCard
-              :npc="npc"
-              :is-highlighted="highlightedId === npc.id"
-              :races="races"
-              :classes="classes"
-              @view="viewNpc"
-              @edit="editNpc"
-              @download="(npc: NPC) => downloadImage(`/uploads/${npc.image_url}`, npc.name)"
-              @archive="archiveNpc"
-              @delete="deleteNpc"
-              @open-group="openGroupPreview"
-              @open-tab="openNpcTab"
-              @create-group="groupCreate.open"
-              @moved="onNpcMoved"
-              @move-error="onNpcMoveError"
-            />
+          <v-col v-for="npc in filteredNpcs" :id="`npc-${npc.id}`" :key="npc.id" cols="12" md="6" lg="4">
+            <!-- Rendered once it comes near the screen -->
+            <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+              <NpcCard
+                :npc="npc"
+                :is-highlighted="highlightedId === npc.id"
+                :races="races"
+                :classes="classes"
+                @view="viewNpc"
+                @edit="editNpc"
+                @download="(npc: NPC) => downloadImage(`/uploads/${npc.image_url}`, npc.name)"
+                @archive="archiveNpc"
+                @delete="deleteNpc"
+                @open-group="openGroupPreview"
+                @open-tab="openNpcTab"
+                @create-group="groupCreate.open"
+                @moved="onNpcMoved"
+                @move-error="onNpcMoveError"
+              />
+            </v-lazy>
           </v-col>
         </TransitionGroup>
       </v-row>

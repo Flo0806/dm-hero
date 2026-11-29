@@ -49,21 +49,24 @@
     >
       <template #contents>
         <v-row v-if="itemsInOpenFolder.length > 0">
-          <v-col v-for="item in itemsInOpenFolder" :key="item.id" cols="12" md="6" lg="4">
-            <ItemCard
-              :item="item"
-              @view="viewItem"
-              @edit="editItem"
-              @download="(item: Item) => downloadImage(`/uploads/${item.image_url}`, item.name)"
-              @archive="archiveEntity"
-              @delete="deleteItem"
-              @chaos="openChaosGraph"
-              @open-group="openGroupPreview"
-              @open-tab="openItemTab"
-              @create-group="groupCreate.open"
-              @moved="onItemMoved"
-              @move-error="onItemMoveError"
-            />
+          <v-col v-for="item in itemsInOpenFolder" :id="`item-${item.id}`" :key="item.id" cols="12" md="6" lg="4">
+            <!-- Rendered once it comes near the screen -->
+            <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+              <ItemCard
+                :item="item"
+                @view="viewItem"
+                @edit="editItem"
+                @download="(item: Item) => downloadImage(`/uploads/${item.image_url}`, item.name)"
+                @archive="archiveEntity"
+                @delete="deleteItem"
+                @chaos="openChaosGraph"
+                @open-group="openGroupPreview"
+                @open-tab="openItemTab"
+                @create-group="groupCreate.open"
+                @moved="onItemMoved"
+                @move-error="onItemMoveError"
+              />
+            </v-lazy>
           </v-col>
         </v-row>
         <div v-else class="text-center text-medium-emphasis py-6">
@@ -124,22 +127,25 @@
       <!-- Item Cards -->
       <v-row>
         <TransitionGroup tag="div" name="card-move-out" class="card-grid-contents">
-          <v-col v-for="item in filteredItems" :key="item.id" cols="12" md="6" lg="4">
-            <ItemCard
-              :item="item"
-              :is-highlighted="highlightedId === item.id"
-              @view="viewItem"
-              @edit="editItem"
-              @download="(item) => downloadImage(`/uploads/${item.image_url}`, item.name)"
-              @archive="archiveEntity"
-              @delete="deleteItem"
-              @chaos="openChaosGraph"
-              @open-group="openGroupPreview"
-              @open-tab="openItemTab"
-              @create-group="groupCreate.open"
-              @moved="onItemMoved"
-              @move-error="onItemMoveError"
-            />
+          <v-col v-for="item in filteredItems" :id="`item-${item.id}`" :key="item.id" cols="12" md="6" lg="4">
+            <!-- Rendered once it comes near the screen -->
+            <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+              <ItemCard
+                :item="item"
+                :is-highlighted="highlightedId === item.id"
+                @view="viewItem"
+                @edit="editItem"
+                @download="(item) => downloadImage(`/uploads/${item.image_url}`, item.name)"
+                @archive="archiveEntity"
+                @delete="deleteItem"
+                @chaos="openChaosGraph"
+                @open-group="openGroupPreview"
+                @open-tab="openItemTab"
+                @create-group="groupCreate.open"
+                @moved="onItemMoved"
+                @move-error="onItemMoveError"
+              />
+            </v-lazy>
           </v-col>
         </TransitionGroup>
       </v-row>

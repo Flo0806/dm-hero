@@ -48,21 +48,24 @@
     >
       <template #contents>
         <v-row v-if="loreInOpenFolder.length > 0">
-          <v-col v-for="loreEntry in loreInOpenFolder" :key="loreEntry.id" cols="12" md="6" lg="4">
-            <LoreCard
-              :lore="loreEntry"
-              @view="viewLore"
-              @edit="editLore"
-              @download="(lore: Lore) => downloadImage(`/uploads/${lore.image_url}`, lore.name)"
-              @archive="archiveEntity"
-              @delete="confirmDelete"
-              @chaos="openChaos"
-              @open-group="openGroupPreview"
-              @open-tab="openLoreTab"
-              @create-group="groupCreate.open"
-              @moved="onLoreMoved"
-              @move-error="onLoreMoveError"
-            />
+          <v-col v-for="loreEntry in loreInOpenFolder" :id="`lore-${loreEntry.id}`" :key="loreEntry.id" cols="12" md="6" lg="4">
+            <!-- Rendered once it comes near the screen -->
+            <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+              <LoreCard
+                :lore="loreEntry"
+                @view="viewLore"
+                @edit="editLore"
+                @download="(lore: Lore) => downloadImage(`/uploads/${lore.image_url}`, lore.name)"
+                @archive="archiveEntity"
+                @delete="confirmDelete"
+                @chaos="openChaos"
+                @open-group="openGroupPreview"
+                @open-tab="openLoreTab"
+                @create-group="groupCreate.open"
+                @moved="onLoreMoved"
+                @move-error="onLoreMoveError"
+              />
+            </v-lazy>
           </v-col>
         </v-row>
         <div v-else class="text-center text-medium-emphasis py-6">
@@ -125,22 +128,25 @@
       <!-- Lore Cards -->
       <v-row>
         <TransitionGroup tag="div" name="card-move-out" class="card-grid-contents">
-          <v-col v-for="loreEntry in filteredLore" :key="loreEntry.id" cols="12" md="6" lg="4">
-            <LoreCard
-              :lore="loreEntry"
-              :is-highlighted="highlightedId === loreEntry.id"
-              @view="viewLore"
-              @edit="editLore"
-              @download="(lore) => downloadImage(`/uploads/${lore.image_url}`, lore.name)"
-              @archive="archiveEntity"
-              @delete="confirmDelete"
-              @chaos="openChaos"
-              @open-group="openGroupPreview"
-              @open-tab="openLoreTab"
-              @create-group="groupCreate.open"
-              @moved="onLoreMoved"
-              @move-error="onLoreMoveError"
-            />
+          <v-col v-for="loreEntry in filteredLore" :id="`lore-${loreEntry.id}`" :key="loreEntry.id" cols="12" md="6" lg="4">
+            <!-- Rendered once it comes near the screen -->
+            <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+              <LoreCard
+                :lore="loreEntry"
+                :is-highlighted="highlightedId === loreEntry.id"
+                @view="viewLore"
+                @edit="editLore"
+                @download="(lore) => downloadImage(`/uploads/${lore.image_url}`, lore.name)"
+                @archive="archiveEntity"
+                @delete="confirmDelete"
+                @chaos="openChaos"
+                @open-group="openGroupPreview"
+                @open-tab="openLoreTab"
+                @create-group="groupCreate.open"
+                @moved="onLoreMoved"
+                @move-error="onLoreMoveError"
+              />
+            </v-lazy>
           </v-col>
         </TransitionGroup>
       </v-row>

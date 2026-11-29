@@ -1,6 +1,5 @@
 <template>
   <v-card
-    :id="`npc-${npc.id}`"
     hover
     :class="['d-flex flex-column npc-card', { 'highlighted-card': isHighlighted }]"
     :variant="npc.archived_at ? 'outlined' : undefined"
