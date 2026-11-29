@@ -121,6 +121,17 @@ describe('shown map on the relay', () => {
   // Encodes the noisy map several times on the way down
   }, 30_000)
 
+  it('a very tall map is scaled to what webp can hold', async () => {
+    writeFileSync(join(uploadDir, 'world.png'), await sharp({ create: { width: 4000, height: 20000, channels: 3, background: '#446622' } }).png().toBuffer())
+    show(mapId)
+    await syncTableMap(db, tableId)
+
+    const map = await open<TableMapContent>(await gameKey(), state.get('map')!)
+    expect(map.height).toBeLessThanOrEqual(16383)
+    // Same proportions as the original
+    expect(map.width / map.height).toBeCloseTo(4000 / 20000, 2)
+  })
+
   it('a fog change sends only the fog', async () => {
     show(mapId)
     await syncTableMap(db, tableId)
