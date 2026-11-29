@@ -26,8 +26,16 @@ export async function createRelayGame(dmPublicKeys: { signing: string, exchange:
       body: { dmPublicKeys },
     })
   }
-  catch {
-    throw createError({ statusCode: 502, message: 'Player server not reachable' })
+  catch (error) {
+    // The page only shows "not reachable"; which server and why belongs in the log
+    console.error(`[Relay] Creating the game on ${relayUrl()} failed:`, error)
+    const status = (error as { statusCode?: number }).statusCode
+    throw createError({
+      statusCode: 502,
+      message: status
+        ? `Player server answered ${status} (${useRuntimeConfig().public.stagingUrl})`
+        : `Player server not reachable (${useRuntimeConfig().public.stagingUrl})`,
+    })
   }
 }
 

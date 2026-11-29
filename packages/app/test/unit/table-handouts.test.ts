@@ -112,7 +112,7 @@ describe('handouts', () => {
     expect(Object.keys(sent!).sort()).toEqual([String(anna.playerId), String(ben.playerId)].sort())
   })
 
-  it('a PDF is uploaded once, encrypted; over 2 MB is refused', async () => {
+  it('a PDF is uploaded once, encrypted; over 8 MB is refused', async () => {
     const anna = await addPlayerWithDevice('Anna')
     writeFileSync(join(uploadDir, 'karte.pdf'), Buffer.from('%PDF-1.4 tiny'))
     handOut(addDocument('Karte', { pdf: 'karte.pdf' }), 'all')
@@ -123,7 +123,7 @@ describe('handouts', () => {
     const bytes = await decryptFile(files.get(content.file!.fileId)! as Uint8Array<ArrayBuffer>, content.file!)
     expect(Buffer.from(bytes).toString()).toBe('%PDF-1.4 tiny')
 
-    writeFileSync(join(uploadDir, 'riesig.pdf'), Buffer.alloc(3 * 1024 * 1024))
+    writeFileSync(join(uploadDir, 'riesig.pdf'), Buffer.alloc(9 * 1024 * 1024))
     const big = handOut(addDocument('Riesig', { pdf: 'riesig.pdf' }), 'all')
     const errors = await syncTableHandouts(db, tableId)
     expect((errors.get(big) as { statusCode?: number }).statusCode).toBe(413)

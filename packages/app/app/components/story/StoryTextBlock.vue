@@ -143,9 +143,6 @@ const theme = useTheme()
 // The preview only re-renders on text changes - names arriving later need a fresh render
 const namesKey = computed(() => Object.entries(props.names).map(([k, v]) => `${k}=${v}`).join('|'))
 
-/** Escape text for use inside HTML (entity names in badges). */
-const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' })[c]!)
-
 /** HTML of a clickable entity badge for {{type:id}}, named from `names`. */
 function badge(type: string, id: string) {
   const name = props.names[`${type}:${id}`]

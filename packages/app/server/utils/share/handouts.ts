@@ -56,7 +56,7 @@ export async function withdrawHandout(db: Database.Database, auth: RelayAuth | n
 async function ensureHandoutFile(db: Database.Database, auth: RelayAuth, row: HandoutRow, source: string) {
   if (row.file_source === source && row.file_ref) return JSON.parse(row.file_ref) as SharedFileRef & { size: number }
   const bytes = await readFile(join(getUploadPath(), source))
-  if (bytes.length > HANDOUT_FILE_MAX) throw tooLarge('PDF too large for the game table (max 2 MB)')
+  if (bytes.length > HANDOUT_FILE_MAX) throw tooLarge('PDF too large for the game table (max 8 MB)')
   const { ciphertext, fileKey } = await encryptFile(new Uint8Array(bytes))
   const ref = { fileId: randomBytes(16).toString('hex'), key: fileKey.key, iv: fileKey.iv, mime: 'application/pdf', size: bytes.length }
   await putRelayFile(auth, ref.fileId, ciphertext)
