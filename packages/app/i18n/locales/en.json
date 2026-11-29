@@ -2949,6 +2949,7 @@
       "given": "Given to the players",
       "withdrawn": "Taken back",
       "tooLarge": "Too large for the game table (text up to 100 KB, PDF up to 8 MB, at most 100 handouts)",
+      "storageFull": "The storage of this game table is full (50 MB). Withdraw handouts or maps that are no longer needed.",
       "listTitle": "Handouts",
       "recipients": "Change recipients",
       "empty": "No documents given to players yet. You can do that right in an entity’s documents.",

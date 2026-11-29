@@ -2949,6 +2949,7 @@
       "given": "Donné aux joueurs",
       "withdrawn": "Repris",
       "tooLarge": "Trop volumineux pour la table de jeu (texte jusqu’à 100 Ko, PDF jusqu’à 8 Mo, 100 documents au maximum)",
+      "storageFull": "Le stockage de cette table de jeu est plein (50 Mo). Retirez les documents ou les cartes qui ne servent plus.",
       "listTitle": "Documents donnés",
       "recipients": "Modifier les destinataires",
       "empty": "Aucun document donné aux joueurs pour l’instant. Vous pouvez le faire depuis les documents d’une entité.",

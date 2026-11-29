@@ -72,8 +72,9 @@ async function run(action: () => Promise<unknown>, success: string) {
     emit('update:show', false)
   }
   catch (error) {
-    const tooLarge = (error as { statusCode?: number }).statusCode === 413
-    snackbar.error(tooLarge ? t('gameTable.handout.tooLarge') : t('gameTable.error'))
+    const { statusCode, data } = error as { statusCode?: number, data?: { data?: { code?: string } } }
+    if (statusCode !== 413) snackbar.error(t('gameTable.error'))
+    else snackbar.error(data?.data?.code === 'STORAGE_FULL' ? t('gameTable.handout.storageFull') : t('gameTable.handout.tooLarge'))
   }
   finally {
     busy.value = false

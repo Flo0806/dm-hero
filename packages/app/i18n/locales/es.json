@@ -2949,6 +2949,7 @@
       "given": "Entregado a los jugadores",
       "withdrawn": "Retirado",
       "tooLarge": "Demasiado grande para la mesa de juego (texto hasta 100 KB, PDF hasta 8 MB, como máximo 100 documentos)",
+      "storageFull": "El almacenamiento de esta mesa de juego está lleno (50 MB). Retira los documentos o mapas que ya no necesites.",
       "listTitle": "Documentos entregados",
       "recipients": "Cambiar destinatarios",
       "empty": "Aún no has dado documentos a los jugadores. Puedes hacerlo en los documentos de una entidad.",

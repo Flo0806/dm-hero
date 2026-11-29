@@ -174,9 +174,15 @@ export async function putRelayFile(auth: RelayAuth, fileId: string, ciphertext: 
     })
   }
   catch (error) {
-    const status = (error as { statusCode?: number }).statusCode
-    if (status === 413) throw createError({ statusCode: 413, message: 'Storage limit of this game reached' })
-    throw error
+    const { statusCode, data } = error as { statusCode?: number, data?: { message?: string } }
+    if (statusCode !== 413) throw error
+    // The relay refuses a file for two reasons; the DM can only act on the right one
+    const storageFull = data?.message?.includes('Storage limit') ?? false
+    throw createError({
+      statusCode: 413,
+      message: storageFull ? 'Storage limit of this game reached' : 'File too large for the game table',
+      data: { code: storageFull ? 'STORAGE_FULL' : 'FILE_TOO_LARGE' },
+    })
   }
 }
 
