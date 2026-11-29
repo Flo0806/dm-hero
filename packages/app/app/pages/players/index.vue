@@ -59,20 +59,23 @@
 
       <!-- Player Cards -->
       <v-row>
-        <v-col v-for="player in filteredPlayers" :key="player.id" cols="12" md="6" lg="4">
-          <PlayerCard
-            :player="player"
-            :is-highlighted="highlightedId === player.id"
-            @view="viewPlayer"
-            @edit="editPlayer"
-            @download="handleDownload"
-            @archive="archiveEntity"
-            @delete="confirmDelete"
-            @chaos="openChaos"
-            @open-group="openGroupPreview"
-            @open-tab="openPlayerTab"
-            @create-group="groupCreate.open"
-          />
+        <v-col v-for="player in filteredPlayers" :id="`player-${player.id}`" :key="player.id" cols="12" md="6" lg="4">
+          <!-- Rendered once it comes near the screen -->
+          <v-lazy min-height="360" :options="{ rootMargin: '600px' }" transition="" class="h-100">
+            <PlayerCard
+              :player="player"
+              :is-highlighted="highlightedId === player.id"
+              @view="viewPlayer"
+              @edit="editPlayer"
+              @download="handleDownload"
+              @archive="archiveEntity"
+              @delete="confirmDelete"
+              @chaos="openChaos"
+              @open-group="openGroupPreview"
+              @open-tab="openPlayerTab"
+              @create-group="groupCreate.open"
+            />
+          </v-lazy>
         </v-col>
       </v-row>
     </div>
