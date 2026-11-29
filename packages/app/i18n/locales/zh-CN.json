@@ -97,6 +97,7 @@
     "newBadge": "新",
     "dontShowAgain": "不再显示",
     "themeSwitcher": "从 8 种颜色中选择您最喜欢的主题。您可以在“设置”中关闭这些提示。",
+    "mapFolders": "地图文件夹。创建文件夹并整理你的地图。",
     "settings": {
       "title": "新功能提示",
       "description": "当新功能可用时显示小提示。",
@@ -2609,7 +2610,11 @@
     "autoUpdateHint": "通过安装程序安装后，只要有新版本可用，该应用程序就会自动更新。",
     "dontShowAgain": "不再显示",
     "resetButton": "再次显示公告",
-    "resetSuccess": "公告将在下次启动时显示"
+    "resetSuccess": "公告将在下次启动时显示",
+    "v170": {
+      "title": "1.7 版本来了！",
+      "content": "<h3 style='margin-bottom: 12px'>1.7 版本新功能：</h3><ul><li><strong>剧本</strong> - 把你的战役规划成由篇章、章节、场景和笔记组成的树——并与会话、遭遇和地图关联。AI 助手可以通过 MCP 为你搭建大纲</li><li><strong>地图文件夹</strong> - 像 NPC 和物品一样把地图整理到文件夹中。文件夹会随导出和导入一起保留</li><li><strong>游戏桌上的地图更清晰</strong> - 共享地图以最高 4096 像素送达玩家，放大时文字依然清晰可读</li><li><strong>不再丢失内容</strong> - 关闭有未保存更改的会话，或通过链接离开时，现在会先询问</li></ul><h3 style='margin-top: 16px; margin-bottom: 12px'>改进与修复：</h3><ul><li>长列表打开更快：卡片在进入视野时才创建，列表图片以小预览加载</li><li>\"显示已归档\"开关现在适用于所有搜索和选择列表</li><li>PDF 文档最大 8 MB，与游戏桌的连接不再每 50 秒中断一次</li><li>Google Gemini 图像生成恢复正常，Nuxt 4.7 和 Vuetify 4.3</li></ul>"
+    }
   },
   "errors": {
     "CAMPAIGN_ID_REQUIRED": "战役 ID 为必填项",

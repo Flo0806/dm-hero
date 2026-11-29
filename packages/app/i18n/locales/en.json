@@ -97,6 +97,7 @@
     "newBadge": "New",
     "dontShowAgain": "Don't show again",
     "themeSwitcher": "Pick your favorite theme from 8 color variants. You can turn these hints off in Settings.",
+    "mapFolders": "Folders for maps. Create folders and sort your maps into them.",
     "settings": {
       "title": "New-feature hints",
       "description": "Shows a small hint when a new feature is available.",
@@ -2609,7 +2610,11 @@
     "autoUpdateHint": "After installation via the installer, the app will automatically update whenever a new version is available.",
     "dontShowAgain": "Don't show again",
     "resetButton": "Show announcements again",
-    "resetSuccess": "Announcements will be shown on next start"
+    "resetSuccess": "Announcements will be shown on next start",
+    "v170": {
+      "title": "Version 1.7 is here!",
+      "content": "<h3 style='margin-bottom: 12px'>New in version 1.7:</h3><ul><li><strong>Scenario</strong> - plan your campaign as a tree of arcs, chapters, scenes and notes – linked to sessions, encounters and maps. An AI assistant can build the outline for you via MCP</li><li><strong>Folders for maps</strong> - sort your maps into folders, like NPCs and items. Folders travel with export and import</li><li><strong>Sharper maps at the game table</strong> - shared maps reach your players with up to 4096 px, labels stay readable when they zoom in</li><li><strong>Nothing gets lost</strong> - closing a session with unsaved changes, or leaving it through a link, now asks first</li></ul><h3 style='margin-top: 16px; margin-bottom: 12px'>Improvements &amp; fixes:</h3><ul><li>Long lists open fast: cards are built once they come into view, list images load as small previews</li><li>The \"show archived\" switch now applies to every search and selection list</li><li>PDF handouts up to 8 MB, the connection to the game table no longer drops every 50 seconds</li><li>Image generation with Google Gemini works again, Nuxt 4.7 and Vuetify 4.3</li></ul>"
+    }
   },
   "errors": {
     "CAMPAIGN_ID_REQUIRED": "Campaign ID is required",

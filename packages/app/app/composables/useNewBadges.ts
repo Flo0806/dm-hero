@@ -2,9 +2,11 @@
 // feature was looked at - remembered in this browser only.
 const STORAGE_KEY = 'dm-hero-new-badges-seen'
 
-/** Features that get a badge in this release */
-export const NEW_BADGES = ['gameTable', 'playerApp'] as const
+/** Features that get a badge in this release - nav entries by their NavKey */
+export const NEW_BADGES = ['story', 'maps'] as const
 export type NewBadge = typeof NEW_BADGES[number]
+
+export const isNewBadge = (key: string): key is NewBadge => (NEW_BADGES as readonly string[]).includes(key)
 
 const seen = ref<Set<string> | null>(null)
 

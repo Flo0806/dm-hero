@@ -11,13 +11,19 @@
       </UiPageHeader>
 
       <!-- Folders -->
-      <SharedFolderRow
+      <SharedFeatureTooltip
         v-if="activeCampaignId && !openedFolder"
-        :campaign-id="Number(activeCampaignId)"
-        entity-type="map"
-        @open="openedFolderId = $event.id"
-        @folder-deleted="onFolderDeleted"
-      />
+        feature-key="map-folders-v1"
+        :text="$t('featureTooltips.mapFolders')"
+        location="bottom"
+      >
+        <SharedFolderRow
+          :campaign-id="Number(activeCampaignId)"
+          entity-type="map"
+          @open="openedFolderId = $event.id"
+          @folder-deleted="onFolderDeleted"
+        />
+      </SharedFeatureTooltip>
 
       <!-- Folder open view -->
       <SharedFolderOpenView v-if="openedFolder" :folder="openedFolder" @close="openedFolderId = null">
@@ -1673,6 +1679,10 @@ function handleKeydown(e: KeyboardEvent) {
 }
 
 // Load on mount
+// New in this release: the nav badge goes once the page was visited
+const { markSeen } = useNewBadges()
+onMounted(() => markSeen('maps'))
+
 onMounted(() => {
   loadMaps()
   window.addEventListener('keydown', handleKeydown)
