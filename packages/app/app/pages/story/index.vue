@@ -174,6 +174,10 @@ async function select(id: number) {
 const EXPANDED_KEY = 'story-expanded'
 const expanded = ref<Set<number>>(new Set())
 // After mount: the server can't know it, reading it earlier breaks hydration
+// New in this release: the nav badge goes once the page was visited
+const { markSeen } = useNewBadges()
+onMounted(() => markSeen('story'))
+
 onMounted(() => {
   try {
     const saved: number[] = JSON.parse(localStorage.getItem(EXPANDED_KEY) ?? '[]')

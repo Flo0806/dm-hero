@@ -97,6 +97,7 @@
     "newBadge": "Nuovo",
     "dontShowAgain": "Non mostrare più",
     "themeSwitcher": "Scegli il tuo tema preferito tra 8 varianti di colore. Puoi disattivare questi suggerimenti nelle Impostazioni.",
+    "mapFolders": "Cartelle per le mappe. Crea cartelle e ordina le tue mappe.",
     "settings": {
       "title": "Suggerimenti sulle novità",
       "description": "Mostra un piccolo suggerimento quando è disponibile una nuova funzione.",
@@ -2609,7 +2610,11 @@
     "autoUpdateHint": "Dopo l'installazione tramite l'installer, l'app si aggiornerà automaticamente ogni volta che è disponibile una nuova versione.",
     "dontShowAgain": "Non mostrare più",
     "resetButton": "Mostra di nuovo gli annunci",
-    "resetSuccess": "Gli annunci verranno mostrati al prossimo avvio"
+    "resetSuccess": "Gli annunci verranno mostrati al prossimo avvio",
+    "v170": {
+      "title": "La versione 1.7 è qui!",
+      "content": "<h3 style='margin-bottom: 12px'>Novità della versione 1.7:</h3><ul><li><strong>Scenario</strong> - pianifica la tua campagna come un albero di archi, capitoli, scene e note – collegato a sessioni, incontri e mappe. Un assistente IA può costruirti la struttura tramite MCP</li><li><strong>Cartelle per le mappe</strong> - ordina le tue mappe in cartelle, come per PNG e oggetti. Le cartelle seguono esportazione e importazione</li><li><strong>Mappe più nitide al tavolo di gioco</strong> - le mappe condivise arrivano ai giocatori fino a 4096 px, le scritte restano leggibili quando zoomano</li><li><strong>Non si perde più nulla</strong> - chiudere una sessione con modifiche non salvate, o lasciarla tramite un link, ora chiede prima</li></ul><h3 style='margin-top: 16px; margin-bottom: 12px'>Miglioramenti e correzioni:</h3><ul><li>Gli elenchi lunghi si aprono in fretta: le schede vengono create quando entrano in vista, le immagini degli elenchi si caricano come piccole anteprime</li><li>L’interruttore \"mostra archiviati\" ora vale per tutte le ricerche e gli elenchi di selezione</li><li>Documenti PDF fino a 8 MB, la connessione al tavolo di gioco non cade più ogni 50 secondi</li><li>La generazione di immagini con Google Gemini funziona di nuovo, Nuxt 4.7 e Vuetify 4.3</li></ul>"
+    }
   },
   "errors": {
     "CAMPAIGN_ID_REQUIRED": "L'ID della campagna è obbligatorio",

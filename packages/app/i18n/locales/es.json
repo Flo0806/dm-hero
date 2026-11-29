@@ -97,6 +97,7 @@
     "newBadge": "Nuevo",
     "dontShowAgain": "No volver a mostrar",
     "themeSwitcher": "Elige tu tema favorito entre 8 variantes de color. Puedes desactivar estos avisos en Ajustes.",
+    "mapFolders": "Carpetas para mapas. Crea carpetas y ordena tus mapas en ellas.",
     "settings": {
       "title": "Avisos de novedades",
       "description": "Muestra un pequeño aviso cuando hay una función nueva disponible.",
@@ -2609,7 +2610,11 @@
     "autoUpdateHint": "Tras instalar con el instalador, la app se actualizará automáticamente cuando haya una nueva versión disponible.",
     "dontShowAgain": "No volver a mostrar",
     "resetButton": "Volver a mostrar los anuncios",
-    "resetSuccess": "Los anuncios se mostrarán en el próximo inicio"
+    "resetSuccess": "Los anuncios se mostrarán en el próximo inicio",
+    "v170": {
+      "title": "¡Ya está aquí la versión 1.7!",
+      "content": "<h3 style='margin-bottom: 12px'>Novedades de la versión 1.7:</h3><ul><li><strong>Escenario</strong> - planifica tu campaña como un árbol de arcos, capítulos, escenas y notas, enlazado con sesiones, encuentros y mapas. Un asistente de IA puede crearte el esquema mediante MCP</li><li><strong>Carpetas para mapas</strong> - ordena tus mapas en carpetas, como los PNJ y los objetos. Las carpetas viajan con la exportación y la importación</li><li><strong>Mapas más nítidos en la mesa de juego</strong> - los mapas compartidos llegan a tus jugadores con hasta 4096 px, los textos siguen legibles al hacer zoom</li><li><strong>Ya no se pierde nada</strong> - cerrar una sesión con cambios sin guardar, o salir de ella por un enlace, ahora pregunta antes</li></ul><h3 style='margin-top: 16px; margin-bottom: 12px'>Mejoras y correcciones:</h3><ul><li>Las listas largas se abren rápido: las tarjetas se crean al entrar en pantalla, las imágenes de las listas se cargan como vistas previas pequeñas</li><li>El interruptor \"mostrar archivados\" ahora se aplica a todas las búsquedas y listas de selección</li><li>Documentos PDF de hasta 8 MB, la conexión con la mesa de juego ya no se corta cada 50 segundos</li><li>La generación de imágenes con Google Gemini vuelve a funcionar, Nuxt 4.7 y Vuetify 4.3</li></ul>"
+    }
   },
   "errors": {
     "CAMPAIGN_ID_REQUIRED": "El ID de campaña es obligatorio",

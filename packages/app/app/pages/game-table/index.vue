@@ -26,17 +26,14 @@
           <GameTablePendingDevices :pending="presence.pending" />
         </v-card>
 
-        <!-- Where the players go - new in this release, so it stands out -->
+        <!-- Where the players go -->
         <v-alert type="info" variant="tonal" density="compact" icon="mdi-cellphone-link" class="mb-4">
           <div class="d-flex align-center flex-wrap ga-2">
             <i18n-t keypath="gameTable.playerApp.hint" tag="span">
               <template #link>
-                <a :href="stagingUrl" target="_blank" rel="noopener" class="font-weight-bold" @click="markSeen('playerApp')">{{ stagingHost }}</a>
+                <a :href="stagingUrl" target="_blank" rel="noopener" class="font-weight-bold">{{ stagingHost }}</a>
               </template>
             </i18n-t>
-            <v-chip v-if="isNew('playerApp')" size="x-small" color="primary" variant="flat">
-              {{ $t('common.new') }}
-            </v-chip>
           </div>
         </v-alert>
 
@@ -109,9 +106,6 @@ const busy = ref(false)
 const closeDialog = ref(false)
 const tab = ref<'table' | 'messages' | 'shared'>('table')
 
-// New in this release: the game table (nav badge goes once visited) and the player app link
-const { isNew, markSeen } = useNewBadges()
-onMounted(() => markSeen('gameTable'))
 const { stagingUrl } = useRuntimeConfig().public
 const stagingHost = computed(() => stagingUrl.replace(/^https?:\/\//, ''))
 

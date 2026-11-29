@@ -89,7 +89,7 @@
           <template v-else-if="entry === 'notes' && notesStore.pendingCount > 0" #append>
             <v-badge :content="notesStore.pendingCount" color="primary" inline />
           </template>
-          <template v-else-if="entry === 'gameTable' && isNew('gameTable')" #append>
+          <template v-else-if="isNewBadge(entry) && isNew(entry)" #append>
             <v-chip size="x-small" color="primary" variant="flat">
               {{ $t('common.new') }}
             </v-chip>

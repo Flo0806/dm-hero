@@ -97,6 +97,7 @@
     "newBadge": "Nouveau",
     "dontShowAgain": "Ne plus afficher",
     "themeSwitcher": "Choisissez votre thème préféré parmi 8 variantes de couleurs. Vous pouvez désactiver ces astuces dans les Paramètres.",
+    "mapFolders": "Des dossiers pour les cartes. Créez des dossiers et rangez-y vos cartes.",
     "settings": {
       "title": "Astuces sur les nouveautés",
       "description": "Affiche une petite astuce lorsqu'une nouvelle fonctionnalité est disponible.",
@@ -2609,7 +2610,11 @@
     "autoUpdateHint": "Après une installation via l'installateur, l'application se mettra à jour automatiquement dès qu'une nouvelle version sera disponible.",
     "dontShowAgain": "Ne plus afficher",
     "resetButton": "Réafficher les annonces",
-    "resetSuccess": "Les annonces seront affichées au prochain démarrage"
+    "resetSuccess": "Les annonces seront affichées au prochain démarrage",
+    "v170": {
+      "title": "La version 1.7 est là !",
+      "content": "<h3 style='margin-bottom: 12px'>Nouveautés de la version 1.7 :</h3><ul><li><strong>Scénario</strong> - planifiez votre campagne comme un arbre d’arcs, de chapitres, de scènes et de notes – relié aux sessions, rencontres et cartes. Un assistant IA peut construire le plan pour vous via MCP</li><li><strong>Dossiers pour les cartes</strong> - rangez vos cartes dans des dossiers, comme les PNJ et les objets. Les dossiers suivent l’export et l’import</li><li><strong>Cartes plus nettes à la table de jeu</strong> - les cartes partagées arrivent chez vos joueurs jusqu’à 4096 px, les inscriptions restent lisibles en zoomant</li><li><strong>Plus rien ne se perd</strong> - fermer une session avec des modifications non enregistrées, ou la quitter par un lien, demande d’abord</li></ul><h3 style='margin-top: 16px; margin-bottom: 12px'>Améliorations et corrections :</h3><ul><li>Les longues listes s’ouvrent vite : les cartes sont créées quand elles arrivent à l’écran, les images des listes se chargent en petits aperçus</li><li>L’interrupteur « afficher les archivés » s’applique désormais à toutes les recherches et listes de sélection</li><li>Documents PDF jusqu’à 8 Mo, la connexion à la table de jeu ne coupe plus toutes les 50 secondes</li><li>La génération d’images avec Google Gemini fonctionne à nouveau, Nuxt 4.7 et Vuetify 4.3</li></ul>"
+    }
   },
   "errors": {
     "CAMPAIGN_ID_REQUIRED": "L'ID de campagne est obligatoire",

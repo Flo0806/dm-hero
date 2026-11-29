@@ -19,14 +19,14 @@ describe('useNewBadges', () => {
   it('a badge shows until it was seen - also after a reload', async () => {
     const { useNewBadges } = await import('../../app/composables/useNewBadges')
     const badges = useNewBadges()
-    expect(badges.isNew('gameTable')).toBe(true)
-    badges.markSeen('gameTable')
-    expect(badges.isNew('gameTable')).toBe(false)
-    expect(badges.isNew('playerApp')).toBe(true)
+    expect(badges.isNew('story')).toBe(true)
+    badges.markSeen('story')
+    expect(badges.isNew('story')).toBe(false)
+    expect(badges.isNew('maps')).toBe(true)
 
     vi.resetModules()
     const reloaded = (await import('../../app/composables/useNewBadges')).useNewBadges()
-    expect(reloaded.isNew('gameTable')).toBe(false)
+    expect(reloaded.isNew('story')).toBe(false)
   })
 
   it('blocked storage: badges still work for this session', async () => {
@@ -40,8 +40,8 @@ describe('useNewBadges', () => {
     })
     const { useNewBadges } = await import('../../app/composables/useNewBadges')
     const badges = useNewBadges()
-    expect(badges.isNew('gameTable')).toBe(true)
-    badges.markSeen('gameTable')
-    expect(badges.isNew('gameTable')).toBe(false)
+    expect(badges.isNew('story')).toBe(true)
+    badges.markSeen('story')
+    expect(badges.isNew('story')).toBe(false)
   })
 })

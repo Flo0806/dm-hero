@@ -97,6 +97,7 @@
     "newBadge": "Neu",
     "dontShowAgain": "Nicht mehr zeigen",
     "themeSwitcher": "Wähle dein Lieblings-Theme aus 8 Farbvarianten. Du kannst diese Hinweise in den Einstellungen ausschalten.",
+    "mapFolders": "Ordner für Karten. Lege Ordner an und sortiere deine Karten hinein.",
     "settings": {
       "title": "Hinweise für neue Funktionen",
       "description": "Zeigt einen kleinen Hinweis an, wenn ein neues Feature verfügbar ist.",
@@ -2609,7 +2610,11 @@
     "autoUpdateHint": "Nach der Installation über den Installer wird die App automatisch aktualisiert, sobald eine neue Version verfügbar ist.",
     "dontShowAgain": "Nicht mehr anzeigen",
     "resetButton": "Neuigkeiten erneut anzeigen",
-    "resetSuccess": "Neuigkeiten werden beim nächsten Start wieder angezeigt"
+    "resetSuccess": "Neuigkeiten werden beim nächsten Start wieder angezeigt",
+    "v170": {
+      "title": "Version 1.7 ist da!",
+      "content": "<h3 style='margin-bottom: 12px'>Neu in Version 1.7:</h3><ul><li><strong>Szenario</strong> - plane deine Kampagne als Baum aus Akten, Kapiteln, Szenen und Notizen – verknüpft mit Sessions, Begegnungen und Karten. Ein KI-Assistent kann dir die Gliederung über MCP aufbauen</li><li><strong>Ordner für Karten</strong> - sortiere deine Karten in Ordner, wie bei NPCs und Gegenständen. Ordner wandern beim Export und Import mit</li><li><strong>Schärfere Karten am Spieltisch</strong> - geteilte Karten kommen mit bis zu 4096 px bei den Spielern an, Beschriftungen bleiben beim Hineinzoomen lesbar</li><li><strong>Nichts geht mehr verloren</strong> - wer eine Session mit ungespeicherten Änderungen schließt oder über einen Link verlässt, wird gefragt</li></ul><h3 style='margin-top: 16px; margin-bottom: 12px'>Verbesserungen &amp; Fehlerbehebungen:</h3><ul><li>Lange Listen öffnen schnell: Karten werden erst gebaut, wenn sie ins Bild kommen, Listenbilder laden als kleine Vorschau</li><li>Der Schalter „Archivierte anzeigen“ gilt jetzt für alle Suchen und Auswahllisten</li><li>PDF-Handouts bis 8 MB, die Verbindung zum Spieltisch bricht nicht mehr alle 50 Sekunden ab</li><li>Bildgenerierung mit Google Gemini funktioniert wieder, Nuxt 4.7 und Vuetify 4.3</li></ul>"
+    }
   },
   "errors": {
     "CAMPAIGN_ID_REQUIRED": "Kampagnen-ID ist erforderlich",
