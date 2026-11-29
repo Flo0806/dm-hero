@@ -1,5 +1,25 @@
 # @dm-hero/app
 
+## 1.7.0
+
+### Minor Changes
+
+- 380dafe: Maps can be sorted into folders, like NPCs and items: create folders on the maps page, move maps in and out, and open a folder to see its maps. Folders travel with the campaign export and import.
+- 628f811: Add the Scenario page: prepare a campaign as a tree of arcs, chapters, scenes and notes, linked to sessions, encounters and maps, with MCP tools to build it. Also fixes the full-text index breaking after entity edits.
+
+### Patch Changes
+
+- 123e56a: The "show archived" switch now applies everywhere: the global search no longer always shows archived factions and lore, and the selection lists for linking entities (in the edit dialogs, the quick link menu, groups, locations and the `{{...}}` links in the editor) hide archived entries while the switch is off.
+- a6dea74: Faster lists and smoother navigation: cards and avatars load a small preview of their image instead of the full upload (an 8 MB portrait now loads as 6 KB), and pages change with a short fade.
+- ae7d302: Fix image generation with Google Gemini: Imagen was shut down, images now come from the Gemini image model
+- 5d5792d: Long lists open fast: NPC, item, faction, lore and player cards are built when they come near the screen instead of all at once. With 113 NPCs the page change went from about 2 seconds of blocked browser to about 0.15 seconds.
+- 628f811: Filter unsafe HTML in all markdown previews: scripts, event handlers and `javascript:` links from imported adventures or AI agents no longer run. Raw HTML in existing notes loses its `style`, `class` and `align` attributes; plain markdown, entity badges, images and tables are unchanged.
+- d5c74be: PDF handouts at the game table can be up to 8 MB (before: 2 MB). Entity names with special characters are shown as text in link badges instead of being read as HTML. A full game storage now says so instead of "too large". When the player server can't be reached, the log now says which server and why. Opening the app with a campaign that no longer exists no longer throws an error on the server.
+- 30778e8: Sessions no longer lose unsaved input: cancelling the session dialog or leaving the page (for example through a link in the notes) with changes now asks whether to keep editing, discard, or save and close.
+- 9955f0d: Sharper maps at the game table: shared maps now reach players with up to 4096 px width (before: 3072 px, detailed maps often only 1600 px), so zooming in stays readable. The player server takes files up to 8 MB.
+- 3e442b5: Update Nuxt to 4.7 (faster page start and hydration), Vuetify to 4.3, Vue to 3.5.46 and Nuxt i18n to 10.7.
+- 91422be: What's new in 1.7: a welcome dialog with the new features, "New" badges on Scenario and Maps in the navigation, and a hint for map folders.
+
 ## 1.6.0
 
 ### Minor Changes

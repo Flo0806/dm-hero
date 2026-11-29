@@ -1,5 +1,14 @@
 # @dm-hero/staging
 
+## 0.1.1
+
+### Patch Changes
+
+- d5c74be: PDF handouts at the game table can be up to 8 MB (before: 2 MB). Entity names with special characters are shown as text in link badges instead of being read as HTML. A full game storage now says so instead of "too large". When the player server can't be reached, the log now says which server and why. Opening the app with a campaign that no longer exists no longer throws an error on the server.
+- 9955f0d: Sharper maps at the game table: shared maps now reach players with up to 4096 px width (before: 3072 px, detailed maps often only 1600 px), so zooming in stays readable. The player server takes files up to 8 MB.
+- 9955f0d: Keep the connection to the game table alive: an idle game no longer shows "disconnected" every 50 seconds, for the DM and for players.
+- 3e442b5: Update Nuxt to 4.7 (faster page start and hydration), Vuetify to 4.3, Vue to 3.5.46 and Nuxt i18n to 10.7.
+
 ## 0.1.0
 
 ### Minor Changes
