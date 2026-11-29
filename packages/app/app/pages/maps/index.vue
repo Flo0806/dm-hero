@@ -929,7 +929,14 @@ const openedFolder = computed(() => {
   return foldersStore.folders(Number(activeCampaignId.value), 'map').find(f => f.id === openedFolderId.value) ?? null
 })
 const mapsInOpenFolder = computed(() => maps.value.filter(m => m.folder_id === openedFolderId.value))
-const mapsWithoutFolder = computed(() => maps.value.filter(m => !m.folder_id))
+// Also maps whose folder is not among the loaded ones (folder list failed to
+// load, folder gone): they must stay reachable.
+const foldersLoaded = ref(false)
+const mapsWithoutFolder = computed(() => {
+  if (!foldersLoaded.value) return maps.value.filter(m => !m.folder_id)
+  const known = new Set(foldersStore.folders(Number(activeCampaignId.value), 'map').map(f => f.id))
+  return maps.value.filter(m => !m.folder_id || !known.has(m.folder_id))
+})
 
 function onMapMoved(map: CampaignMap, toFolderId: number | null, folderName: string | null) {
   map.folder_id = toFolderId
@@ -968,9 +975,14 @@ async function loadMaps() {
 
   loading.value = true
   try {
-    maps.value = await $fetch<CampaignMap[]>('/api/maps', {
-      query: { campaignId: activeCampaignId.value },
-    })
+    // Folders along with the maps, fresh: their counts change with every map
+    // that is added or deleted
+    const [list] = await Promise.all([
+      $fetch<CampaignMap[]>('/api/maps', { query: { campaignId: activeCampaignId.value } }),
+      foldersStore.load(Number(activeCampaignId.value), 'map', true),
+    ])
+    maps.value = list
+    foldersLoaded.value = true
   }
   catch (error) {
     console.error('Failed to load maps:', error)
@@ -1053,6 +1065,11 @@ async function uploadMap() {
       method: 'POST',
       body: formData,
     })
+
+    // Uploaded from inside a folder: that is where the map belongs
+    if (openedFolderId.value !== null) {
+      await $fetch(`/api/maps/${map.id}/folder`, { method: 'PATCH', body: { folder_id: openedFolderId.value } })
+    }
 
     // Reload maps
     await loadMaps()
