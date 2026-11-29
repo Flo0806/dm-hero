@@ -3,18 +3,23 @@ const { t } = useI18n()
 
 const features = [
   {
+    key: 'scenario',
+    icon: 'mdi-script-text-outline',
+    color: 'primary',
+    badge: 'v1.7',
+    isNew: true,
+  },
+  {
     key: 'gameTable',
     icon: 'mdi-table-furniture',
     color: 'primary',
     badge: 'v1.6',
-    isNew: true,
   },
   {
     key: 'fogMaps',
     icon: 'mdi-map-search',
     color: 'info',
     badge: 'v1.6',
-    isNew: true,
   },
   {
     key: 'entities',

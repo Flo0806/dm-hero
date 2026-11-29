@@ -4,9 +4,17 @@
     "description": "DM Hero ist der kostenlose Open-Source-Kampagnenmanager für Spielleiter. Verwalte NPCs, Orte, Gegenstände und Sessions – und teile sie live mit deinen Spielern am Spieltisch, Ende-zu-Ende verschlüsselt."
   },
   "highlights": {
+    "scenario": {
+      "title": "Plane deine Kampagne",
+      "subtitle": "NEU: Szenario – Handlungsbögen, Kapitel und Szenen als Baum, verknüpft mit Sessions, Begegnungen und Karten"
+    },
+    "mapFolders": {
+      "title": "Ordner für Karten & schärfere Spielerkarten",
+      "subtitle": "Sortiere deine Karten in Ordner – und deine Spieler zoomen in geteilte Karten mit bis zu 4096 px hinein"
+    },
     "gameTable": {
       "title": "Teile mit deinen Spielern",
-      "subtitle": "NEU: der Spieltisch – deine Spieler treten am Handy bei und sehen alles, was du teilst, live und Ende-zu-Ende verschlüsselt"
+      "subtitle": "der Spieltisch – deine Spieler treten am Handy bei und sehen alles, was du teilst, live und Ende-zu-Ende verschlüsselt"
     },
     "fogMaps": {
       "title": "Karten mit Nebel des Krieges",
@@ -127,6 +135,10 @@
     "title": "Alles, was du für epische Kampagnen brauchst",
     "subtitle": "DM Hero gibt dir alle Werkzeuge, um deine Tischrollenspiel-Abenteuer zu organisieren, durchsuchen und zu verbessern",
     "items": {
+      "scenario": {
+        "title": "Szenario",
+        "description": "Bereite deine Kampagne als Baum vor: Handlungsbögen, Kapitel, Szenen und Notizen mit Aufhänger, Vorlesetext, SL-Geheimnissen und Ausgängen. Verknüpft mit Sessions, Begegnungen und Karten – auf Wunsch baut dir ein KI-Assistent die Gliederung."
+      },
       "gameTable": {
         "title": "Spieltisch",
         "description": "Deine Spieler treten auf table.dm-hero.com mit Code + PIN bei – ohne Account. Teile NPCs, Orte, Gegenstände und Lore live, mit Alias und Enthüllungsmomenten. Ende-zu-Ende verschlüsselt."

@@ -14,12 +14,27 @@ interface Highlight {
 
 const highlights: Highlight[] = [
   {
+    key: 'scenario',
+    icon: 'mdi-script-text-outline',
+    gradient: 'linear-gradient(135deg, #1A1D29 0%, #8B7355 50%, #D4A574 100%)',
+    glow: 'rgba(212, 165, 116, 0.5)',
+    badge: 'v1.7',
+    isNew: true,
+  },
+  {
+    key: 'mapFolders',
+    icon: 'mdi-folder-multiple-image',
+    gradient: 'linear-gradient(135deg, #0F1530 0%, #2B6A5E 50%, #5EEAD4 100%)',
+    glow: 'rgba(94, 234, 212, 0.45)',
+    badge: 'v1.7',
+    isNew: true,
+  },
+  {
     key: 'gameTable',
     icon: 'mdi-table-furniture',
     gradient: 'linear-gradient(135deg, #070B1A 0%, #1A2246 45%, #5EEAD4 100%)',
     glow: 'rgba(200, 211, 245, 0.5)',
     badge: 'v1.6',
-    isNew: true,
   },
   {
     key: 'fogMaps',
@@ -27,7 +42,6 @@ const highlights: Highlight[] = [
     gradient: 'linear-gradient(135deg, #0F1530 0%, #3B4A8C 50%, #C8D3F5 100%)',
     glow: 'rgba(94, 234, 212, 0.45)',
     badge: 'v1.6',
-    isNew: true,
   },
   {
     key: 'handoutsMessages',
@@ -35,7 +49,6 @@ const highlights: Highlight[] = [
     gradient: 'linear-gradient(135deg, #070B1A 0%, #4C3A8C 50%, #A78BFA 100%)',
     glow: 'rgba(167, 139, 250, 0.45)',
     badge: 'v1.6',
-    isNew: true,
   },
   {
     key: 'nocturneTheme',
@@ -43,7 +56,6 @@ const highlights: Highlight[] = [
     gradient: 'linear-gradient(135deg, #070B1A 0%, #1A2246 50%, #C8D3F5 100%)',
     glow: 'rgba(200, 211, 245, 0.45)',
     badge: 'v1.6',
-    isNew: true,
   },
   {
     key: 'music',
