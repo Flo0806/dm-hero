@@ -791,7 +791,7 @@ const linkedLore = ref<LinkedLoreItem[]>([])
 // Available entities for dropdowns (sorted alphabetically)
 const availableOwners = computed(() => {
   const linkedIds = new Set(linkedOwners.value.map(o => o.entity_id))
-  return (entitiesStore.npcs || [])
+  return (entitiesStore.activeNpcs || [])
     .filter(npc => !linkedIds.has(npc.id))
     .map(npc => ({ id: npc.id, name: npc.name }))
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -799,7 +799,7 @@ const availableOwners = computed(() => {
 
 const availableLocations = computed(() => {
   const linkedIds = new Set(linkedLocations.value.map(l => l.entity_id))
-  return (entitiesStore.locations || [])
+  return (entitiesStore.activeLocations || [])
     .filter(loc => !linkedIds.has(loc.id))
     .map(loc => ({ id: loc.id, name: loc.name }))
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -807,7 +807,7 @@ const availableLocations = computed(() => {
 
 const availableFactions = computed(() => {
   const linkedIds = new Set(linkedFactions.value.map(f => f.entity_id))
-  return (entitiesStore.factions || [])
+  return (entitiesStore.activeFactions || [])
     .filter(f => !linkedIds.has(f.id))
     .map(f => ({ id: f.id, name: f.name }))
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -815,7 +815,7 @@ const availableFactions = computed(() => {
 
 const availableLore = computed(() => {
   const linkedIds = new Set(linkedLore.value.map(l => l.entity_id))
-  return (entitiesStore.lore || [])
+  return (entitiesStore.activeLore || [])
     .filter(l => !linkedIds.has(l.id))
     .map(l => ({ id: l.id, name: l.name }))
     .sort((a, b) => a.name.localeCompare(b.name))

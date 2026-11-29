@@ -517,13 +517,13 @@ function getEntitiesForType(
     case 'location':
       return entitiesStore.locationsForSelect || []
     case 'item':
-      return entitiesStore.items || []
+      return entitiesStore.activeItems || []
     case 'faction':
-      return entitiesStore.factions || []
+      return entitiesStore.activeFactions || []
     case 'lore':
       return entitiesStore.loreForSelect || []
     case 'player':
-      return (entitiesStore.players || []).map(p => ({
+      return (entitiesStore.activePlayers || []).map(p => ({
         id: p.id,
         name: p.name,
         displayName: p.metadata?.player_name || p.name,

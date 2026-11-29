@@ -77,6 +77,7 @@ import { QUICK_LINK_CONFIG } from '~~/types/quick-link'
 
 const { t } = useI18n()
 const campaignStore = useCampaignStore()
+const entitiesStore = useEntitiesStore()
 const snackbarStore = useSnackbarStore()
 
 interface Entity {
@@ -84,6 +85,7 @@ interface Entity {
   name: string
   description?: string | null
   image_url?: string | null
+  archived_at?: string | null
 }
 
 interface Props {
@@ -223,7 +225,7 @@ async function loadEntities(search?: string) {
 
   try {
     const data = await $fetch<Entity[]>(endpoint, { query })
-    entities.value = data
+    entities.value = entitiesStore.withoutArchived(data)
   }
   catch (error) {
     console.error('Failed to load entities:', error)

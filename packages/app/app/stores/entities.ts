@@ -28,6 +28,11 @@ interface Location {
   archived_at?: string | null
 }
 
+/** A list as the archive toggle wants it: without archived entities unless they are shown */
+function visible<T extends { archived_at?: string | null }>(state: { showArchived: boolean }, list: T[]): T[] {
+  return state.showArchived ? list : list.filter(e => !e.archived_at)
+}
+
 export const useEntitiesStore = defineStore('entities', {
   state: () => ({
     // NPCs
@@ -75,16 +80,15 @@ export const useEntitiesStore = defineStore('entities', {
 
   getters: {
     // Filtered lists (respecting archive toggle)
-    activeNpcs: state => state.showArchived ? state.npcs : state.npcs.filter(n => !n.archived_at),
-    activeFactions: state => state.showArchived ? state.factions : state.factions.filter(f => !f.archived_at),
-    activeLocations: state => state.showArchived ? state.locations : state.locations.filter(l => !l.archived_at),
-    activeItems: state => state.showArchived ? state.items : state.items.filter(i => !i.archived_at),
-    activeLore: state => state.showArchived ? state.lore : state.lore.filter(l => !l.archived_at),
-    activePlayers: state => state.showArchived ? state.players : state.players.filter(p => !p.archived_at),
+    activeNpcs: state => visible(state, state.npcs),
+    activeFactions: state => visible(state, state.factions),
+    activeLocations: state => visible(state, state.locations),
+    activeItems: state => visible(state, state.items),
+    activeLore: state => visible(state, state.lore),
+    activePlayers: state => visible(state, state.players),
 
     // Apply the archive toggle to any list (e.g. search results from the API)
-    withoutArchived: state => <T extends { archived_at?: string | null }>(list: T[]): T[] =>
-      state.showArchived ? list : list.filter(e => !e.archived_at),
+    withoutArchived: state => <T extends { archived_at?: string | null }>(list: T[]): T[] => visible(state, list),
 
     // Folder count respecting the archive toggle. Falls back to the server count
     // (which includes archived entities) while the entity list isn't loaded yet.
@@ -104,27 +108,27 @@ export const useEntitiesStore = defineStore('entities', {
 
     // NPCs
     getNpcById: state => (id: number) => state.npcs.find(npc => npc.id === id),
-    npcsForSelect: state => state.npcs.map(npc => ({ id: npc.id, name: npc.name })),
+    npcsForSelect: state => visible(state, state.npcs).map(npc => ({ id: npc.id, name: npc.name })),
 
     // Factions
     getFactionById: state => (id: number) => state.factions.find(f => f.id === id),
-    factionsForSelect: state => state.factions.map(f => ({ id: f.id, name: f.name })),
+    factionsForSelect: state => visible(state, state.factions).map(f => ({ id: f.id, name: f.name })),
 
     // Locations
     getLocationById: state => (id: number) => state.locations.find(l => l.id === id),
-    locationsForSelect: state => state.locations.map(l => ({ id: l.id, name: l.name })),
+    locationsForSelect: state => visible(state, state.locations).map(l => ({ id: l.id, name: l.name })),
 
     // Items
     getItemById: state => (id: number) => state.items.find(i => i.id === id),
-    itemsForSelect: state => state.items.map(i => ({ id: i.id, name: i.name })),
+    itemsForSelect: state => visible(state, state.items).map(i => ({ id: i.id, name: i.name })),
 
     // Lore
     getLoreById: state => (id: number) => state.lore.find(l => l.id === id),
-    loreForSelect: state => state.lore.map(l => ({ id: l.id, name: l.name })),
+    loreForSelect: state => visible(state, state.lore).map(l => ({ id: l.id, name: l.name })),
 
     // Players
     getPlayerById: state => (id: number) => state.players.find(p => p.id === id),
-    playersForSelect: state => state.players.map(p => ({ id: p.id, name: p.name })),
+    playersForSelect: state => visible(state, state.players).map(p => ({ id: p.id, name: p.name })),
 
     // Groups
     getGroupById: state => (id: number) => state.groups.find(g => g.id === id),

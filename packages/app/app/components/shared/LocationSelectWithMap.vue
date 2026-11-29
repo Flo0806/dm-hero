@@ -83,6 +83,7 @@ interface LocationOption {
   name: string
   description?: string | null
   image_url?: string | null
+  archived_at?: string | null
 }
 
 const props = defineProps<{
@@ -97,6 +98,7 @@ const emit = defineEmits<{
 }>()
 
 const campaignStore = useCampaignStore()
+const entitiesStore = useEntitiesStore()
 const activeCampaignId = computed(() => campaignStore.activeCampaignId)
 
 // Location selection
@@ -160,7 +162,7 @@ async function loadLocations() {
         limit: 50,
       },
     })
-    locationOptions.value = results
+    locationOptions.value = entitiesStore.withoutArchived(results)
   }
   catch (error) {
     console.error('Failed to load locations:', error)
@@ -195,7 +197,7 @@ async function searchLocations(query: string) {
         limit: 20,
       },
     })
-    locationOptions.value = results
+    locationOptions.value = entitiesStore.withoutArchived(results)
   }
   catch (error) {
     console.error('Failed to search locations:', error)

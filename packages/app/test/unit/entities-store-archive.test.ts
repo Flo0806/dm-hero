@@ -59,3 +59,21 @@ describe('entities store - visibleFolderCount', () => {
     expect(store.visibleFolderCount(folder)).toBe(3)
   })
 })
+
+// Dropdowns that link entities are fed from these lists
+describe('entities store - lists for select fields', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('follow the archive toggle', () => {
+    const store = useEntitiesStore()
+    const list = [{ id: 1, name: 'Aktiv', archived_at: null }, { id: 2, name: 'Archiviert', archived_at: '2026-10-01 12:00:00' }]
+    Object.assign(store, { npcs: list, factions: list, locations: list, items: list, lore: list, players: list })
+    const selects = () => [store.npcsForSelect, store.factionsForSelect, store.locationsForSelect, store.itemsForSelect, store.loreForSelect, store.playersForSelect]
+
+    for (const options of selects()) expect(options.map(o => o.id)).toEqual([1])
+    store.showArchived = true
+    for (const options of selects()) expect(options.map(o => o.id)).toEqual([1, 2])
+  })
+})

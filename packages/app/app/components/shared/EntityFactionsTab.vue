@@ -251,7 +251,7 @@ watch(
 
 // Load available factions from store
 watch(
-  () => entitiesStore.factions,
+  () => entitiesStore.activeFactions,
   (factions) => {
     if (factions) {
       availableFactions.value = factions.map(f => ({

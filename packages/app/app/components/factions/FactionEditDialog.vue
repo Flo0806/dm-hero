@@ -622,32 +622,32 @@ const factionAlignments = computed(() =>
 // Computed: Available entities from store (sorted alphabetically)
 // ============================================================================
 const availableNpcs = computed(() =>
-  entitiesStore.npcs
+  entitiesStore.activeNpcs
     .map(n => ({ id: n.id, name: n.name, image_url: n.image_url }))
     .sort((a, b) => a.name.localeCompare(b.name)),
 )
 
 const availableLocations = computed(() =>
-  entitiesStore.locations
+  entitiesStore.activeLocations
     .map(l => ({ id: l.id, name: l.name, image_url: l.image_url }))
     .sort((a, b) => a.name.localeCompare(b.name)),
 )
 
 const availableItems = computed(() =>
-  entitiesStore.items
+  entitiesStore.activeItems
     .map(i => ({ id: i.id, name: i.name }))
     .sort((a, b) => a.name.localeCompare(b.name)),
 )
 
 const availableLore = computed(() =>
-  entitiesStore.lore
+  entitiesStore.activeLore
     .map(l => ({ id: l.id, name: l.name }))
     .sort((a, b) => a.name.localeCompare(b.name)),
 )
 
 // Available factions for relations (exclude current faction)
 const availableFactions = computed(() =>
-  entitiesStore.factions
+  entitiesStore.activeFactions
     .filter(f => f.id !== faction.value?.id)
     .map(f => ({ id: f.id, name: f.name }))
     .sort((a, b) => a.name.localeCompare(b.name)),

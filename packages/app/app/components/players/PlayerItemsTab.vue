@@ -210,7 +210,7 @@ watch(
 )
 
 watch(
-  () => entitiesStore.items,
+  () => entitiesStore.activeItems,
   (storeItems) => {
     if (storeItems) {
       availableItems.value = storeItems.map(i => ({ id: i.id, name: i.name }))

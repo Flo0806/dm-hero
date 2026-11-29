@@ -131,6 +131,7 @@ const saving = ref(false)
 const deleting = ref(false)
 
 const campaignStore = useCampaignStore()
+const entitiesStore = useEntitiesStore()
 const activeCampaignId = computed(() => campaignStore.activeCampaignId)
 
 const canSave = computed(() => {
@@ -186,13 +187,13 @@ async function loadLocations() {
 
   searchLoading.value = true
   try {
-    const results = await $fetch<Array<{ id: number, name: string, image_url?: string }>>('/api/locations', {
+    const results = await $fetch<Array<{ id: number, name: string, image_url?: string, archived_at?: string | null }>>('/api/locations', {
       query: {
         campaignId: activeCampaignId.value,
         limit: 50,
       },
     })
-    locationOptions.value = results
+    locationOptions.value = entitiesStore.withoutArchived(results)
   }
   catch (error) {
     console.error('Failed to load locations:', error)
@@ -207,14 +208,14 @@ async function searchLocations(query: string) {
 
   searchLoading.value = true
   try {
-    const results = await $fetch<Array<{ id: number, name: string, image_url?: string }>>('/api/locations', {
+    const results = await $fetch<Array<{ id: number, name: string, image_url?: string, archived_at?: string | null }>>('/api/locations', {
       query: {
         campaignId: activeCampaignId.value,
         search: query,
         limit: 20,
       },
     })
-    locationOptions.value = results
+    locationOptions.value = entitiesStore.withoutArchived(results)
   }
   catch (error) {
     console.error('Failed to search locations:', error)

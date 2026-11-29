@@ -241,7 +241,7 @@ watch(
 
 // Load available locations from store
 watch(
-  () => entitiesStore.locations,
+  () => entitiesStore.activeLocations,
   (locations) => {
     if (locations) {
       availableLocations.value = locations.map(loc => ({
