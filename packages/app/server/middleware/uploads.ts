@@ -80,8 +80,13 @@ export default defineEventHandler(async (event) => {
         return sendStream(event, createReadStream(thumb))
       }
       catch (error) {
-        // A broken or unusual image: the original still works
+        // A broken or unusual image: the original still works, but not cached
+        // under the preview URL - the next request tries the preview again
         console.error(`[Uploads] Thumbnail for ${filename} failed:`, error)
+        setHeader(event, 'Content-Type', contentType)
+        setHeader(event, 'Content-Length', stats.size)
+        setHeader(event, 'Cache-Control', 'no-cache')
+        return sendStream(event, createReadStream(fullPath))
       }
     }
 

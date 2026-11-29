@@ -1,6 +1,6 @@
 /**
  * Smaller versions of uploaded images, served as `/uploads/<file>?size=<key>`.
- * Width in px, at about twice the size they are shown at.
+ * Short side in px, at about twice the size they are shown at.
  */
 export const THUMB_SIZES = {
   /** Avatars in cards and lists (shown up to ~80 px) */
