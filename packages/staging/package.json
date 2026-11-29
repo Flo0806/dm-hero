@@ -16,10 +16,10 @@
   },
   "dependencies": {
     "@dm-hero/seal": "workspace:*",
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxtjs/i18n": "^10.7.0",
     "markdown-it": "^15.0.2",
-    "nuxt": "^4.5.2",
-    "vue": "^3.5.43",
+    "nuxt": "^4.7.0",
+    "vue": "^3.5.46",
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
