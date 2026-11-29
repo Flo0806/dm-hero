@@ -29,24 +29,36 @@ interface FileRow {
 
 const toRef = (row: FileRow): SharedFileRef => ({ fileId: row.file_id, key: row.file_key, iv: row.iv, mime: row.mime })
 
-// Below the relay's 2 MB per file
-const MAX_FILE_BYTES = 2 * 1024 * 1024 - 1024
+// Below the relay's 8 MB per file
+const MAX_FILE_BYTES = 8 * 1024 * 1024 - 1024
+
+// webp can't hold more per side - a very tall map is scaled down to fit
+const WEBP_MAX_SIDE = 16383
 
 /**
  * Image -> webp -> encrypted with its own key -> uploaded to the relay.
- * Tries the steps in order until one fits the relay's file limit.
+ * Tries the steps in order until one fits the relay's file limit. A relay that
+ * refuses the size (an older one takes less) gets the next smaller step.
  */
 export async function encryptAndUploadImage(auth: RelayAuth, original: Buffer, steps: ReadonlyArray<{ width: number, quality: number }>) {
+  let refused: unknown
   for (const { width, quality } of steps) {
-    const { data, info } = await sharp(original).rotate().resize({ width, withoutEnlargement: true })
+    const { data, info } = await sharp(original).rotate().resize({ width, height: WEBP_MAX_SIDE, fit: 'inside', withoutEnlargement: true })
       .webp({ quality }).toBuffer({ resolveWithObject: true })
     if (data.length > MAX_FILE_BYTES) continue
     const { ciphertext, fileKey } = await encryptFile(new Uint8Array(data))
     const ref: SharedFileRef = { fileId: randomBytes(16).toString('hex'), key: fileKey.key, iv: fileKey.iv, mime: 'image/webp' }
-    await putRelayFile(auth, ref.fileId, ciphertext)
+    try {
+      await putRelayFile(auth, ref.fileId, ciphertext)
+    }
+    catch (error) {
+      if ((error as { statusCode?: number }).statusCode !== 413) throw error
+      refused = error
+      continue
+    }
     return { ref, width: info.width, height: info.height, size: ciphertext.length }
   }
-  throw createError({ statusCode: 413, message: 'Image too large' })
+  throw refused ?? createError({ statusCode: 413, message: 'Image too large' })
 }
 
 /** Thumb + full refs for an image (uploads it if this share hasn't got it yet) */

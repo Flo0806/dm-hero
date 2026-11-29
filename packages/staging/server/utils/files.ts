@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 // Encrypted files (images ...) on disk: <filesDir>/<gameId>/<fileId>.
 // The relay can't read them - keys are inside the DM-signed share envelopes.
 
-export const MAX_FILE_BYTES = 2 * 1024 * 1024
+export const MAX_FILE_BYTES = 8 * 1024 * 1024
 export const MAX_GAME_BYTES = 50 * 1024 * 1024
 
 const isSafeId = (id: string) => /^[\w-]{1,64}$/.test(id)

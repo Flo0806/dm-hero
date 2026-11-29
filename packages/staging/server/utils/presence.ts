@@ -79,6 +79,20 @@ export function sendToPlayerDevices(gameId: string, playerId: string, event: str
   }
 }
 
+/**
+ * Keeps idle connections alive: proxies on the way cut a stream that is silent for
+ * about 50 s. A named event, not an SSE comment - DM Hero up to 1.6 reads a comment
+ * as an empty message and reconnects.
+ */
+export function sendHeartbeat() {
+  for (const entry of games.values()) {
+    for (const stream of entry.dm) void stream.push({ event: 'heartbeat', data: '' })
+    for (const streams of entry.players.values()) {
+      for (const stream of streams) void stream.push({ event: 'heartbeat', data: '' })
+    }
+  }
+}
+
 /** Kick players (removed or PIN changed): close their live connections */
 export async function disconnectPlayers(gameId: string, playerIds: string[]) {
   const players = games.get(gameId)?.players

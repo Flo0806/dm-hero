@@ -32,10 +32,14 @@ interface TableRow {
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex')
 
-// Big but readable on a tablet - smaller steps if a map is huge
+// Players zoom in to read labels, so resolution counts more than compression:
+// the quality drops before the width does
 const IMAGE_STEPS = [
-  { width: 3072, quality: 80 },
-  { width: 2400, quality: 75 },
+  { width: 4096, quality: 82 },
+  { width: 4096, quality: 65 },
+  { width: 4096, quality: 50 },
+  { width: 3072, quality: 70 },
+  { width: 2400, quality: 70 },
   { width: 1600, quality: 70 },
 ] as const
 

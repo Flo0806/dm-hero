@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { useRelayDb, touchGame } from '../server/utils/database'
 import { requirePlayer } from '../server/utils/auth'
 import { cleanupExpired } from '../server/utils/cleanup'
-import { addDmStream } from '../server/utils/presence'
+import { addDmStream, addPlayerStream, sendHeartbeat } from '../server/utils/presence'
 import { rateLimit } from '../server/utils/rateLimit'
 import { sha256 } from '../server/utils/tokens'
 import { runtimeConfig, testCookies } from './setup'
@@ -120,5 +120,39 @@ describe('removing a player on the relay', () => {
     for (const table of ['threads', 'handouts', 'inbox']) {
       expect(db.prepare(`SELECT player_id FROM ${table} WHERE game_id = ?`).all('game-1')).toEqual([{ player_id: '1' }])
     }
+  })
+})
+
+describe('file upload', () => {
+  const upload = async (bytes: number) => {
+    addGame('game-1')
+    ;(globalThis as Record<string, unknown>).readRawBody = async () => Buffer.alloc(bytes)
+    const { default: handler } = await import('../server/api/v1/games/[id]/files/[fileId].put')
+    return (handler as unknown as (event: unknown) => Promise<{ ok: boolean }>)({
+      params: { id: 'game-1', fileId: 'map' },
+      headers: { 'authorization': 'Bearer dm', 'content-length': String(bytes) },
+    })
+  }
+
+  it('takes a detailed map of several MB', async () => {
+    expect(await upload(6 * 1024 * 1024)).toMatchObject({ ok: true })
+  })
+
+  it('refuses a file above 8 MB', async () => {
+    await expect(upload(8 * 1024 * 1024 + 1)).rejects.toMatchObject({ statusCode: 413 })
+  })
+})
+
+describe('heartbeat', () => {
+  it('reaches every open DM and player connection, so no proxy cuts an idle one', () => {
+    const sent: string[] = []
+    const stream = (name: string) => ({ push: async (message: { event: string }) => void sent.push(`${name}:${message.event}`), close: async () => {} }) as never
+    addDmStream('beat-game', stream('dm'))
+    addPlayerStream('beat-game', '1', stream('anna'), null)
+    addPlayerStream('beat-game', '2', stream('ben'), null)
+    sent.length = 0
+
+    sendHeartbeat()
+    expect(sent.sort()).toEqual(['anna:heartbeat', 'ben:heartbeat', 'dm:heartbeat'])
   })
 })

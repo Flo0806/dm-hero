@@ -13,6 +13,8 @@ const uploadDir = mkdtempSync(join(tmpdir(), 'dm-hero-table-map-'))
 const files = new Map<string, Uint8Array>()
 const calls: string[] = []
 let failUploads = false
+// A relay that takes files up to this size only (an older player server: 2 MB)
+let relayFileLimit = Infinity
 const state = new Map<string, Envelope>()
 
 vi.mock('../../server/utils/paths', async (importOriginal) => {
@@ -39,6 +41,7 @@ vi.mock('../../server/utils/relay', async (importOriginal) => {
     putRelayFile: async (_a: unknown, fileId: string, data: Uint8Array) => {
       calls.push('file')
       if (failUploads) throw new Error('relay down')
+      if (data.length > relayFileLimit) throw Object.assign(new Error('File too large'), { statusCode: 413 })
       files.set(fileId, data)
     },
     deleteRelayFile: async (_a: unknown, fileId: string) => {
@@ -58,10 +61,14 @@ const gameKey = async () => (await loadGameKeys(JSON.parse((db.prepare('SELECT e
 const show = (id: number | null) => db.prepare('UPDATE game_tables SET shown_map_id = ? WHERE id = ?').run(id, tableId)
 const setFog = (fog: MapFog) => db.prepare('INSERT INTO map_fog (map_id, fog) VALUES (?, ?) ON CONFLICT(map_id) DO UPDATE SET fog = excluded.fog').run(mapId, JSON.stringify(fog))
 
+/** A map full of detail: noise barely compresses, like a busy hand-drawn map */
+const noisyMap = () => sharp({ create: { width: 4000, height: 2000, channels: 3, background: '#808080', noise: { type: 'gaussian', mean: 128, sigma: 50 } } }).png().toBuffer()
+
 beforeEach(async () => {
   files.clear()
   calls.length = 0
   failUploads = false
+  relayFileLimit = Infinity
   state.clear()
   db = getTestDb()
   ;(globalThis as Record<string, unknown>).createError = (o: { message: string }) => new Error(o.message)
@@ -81,15 +88,48 @@ describe('shown map on the relay', () => {
     expect(calls).toEqual(['file', 'put:fog', 'put:map'])
 
     const map = await open<TableMapContent>(await gameKey(), state.get('map')!)
-    expect(map).toMatchObject({ kind: 'map', mapId, name: 'Welt', width: 3072, height: 1536 })
+    expect(map).toMatchObject({ kind: 'map', mapId, name: 'Welt', width: 4000, height: 2000 })
     const image = await sharp(Buffer.from(await decryptFile(files.get(map.image.fileId)! as Uint8Array<ArrayBuffer>, map.image))).metadata()
-    expect([image.format, image.width]).toEqual(['webp', 3072])
+    expect([image.format, image.width]).toEqual(['webp', 4000])
     // No fog painted yet: everything covered
     expect(await open<TableFogContent>(await gameKey(), state.get('fog')!)).toEqual({ kind: 'fog', mapId, fog: { base: 'covered', strokes: [] } })
 
     calls.length = 0
     await syncTableMap(db, tableId)
     expect(calls).toEqual([])
+  })
+
+  it('a detailed map keeps its resolution: quality drops before width', async () => {
+    writeFileSync(join(uploadDir, 'world.png'), await noisyMap())
+    show(mapId)
+    await syncTableMap(db, tableId)
+
+    const map = await open<TableMapContent>(await gameKey(), state.get('map')!)
+    expect(map.width).toBe(4000)
+    expect(files.get(map.image.fileId)!.length).toBeLessThan(8 * 1024 * 1024)
+  })
+
+  it('a player server with the old 2 MB limit still gets the map, just smaller', async () => {
+    relayFileLimit = 2 * 1024 * 1024
+    writeFileSync(join(uploadDir, 'world.png'), await noisyMap())
+    show(mapId)
+    await syncTableMap(db, tableId)
+
+    const map = await open<TableMapContent>(await gameKey(), state.get('map')!)
+    expect(map.width).toBeLessThan(4000)
+    expect([...files.keys()]).toEqual([map.image.fileId])
+  // Encodes the noisy map several times on the way down
+  }, 30_000)
+
+  it('a very tall map is scaled to what webp can hold', async () => {
+    writeFileSync(join(uploadDir, 'world.png'), await sharp({ create: { width: 4000, height: 20000, channels: 3, background: '#446622' } }).png().toBuffer())
+    show(mapId)
+    await syncTableMap(db, tableId)
+
+    const map = await open<TableMapContent>(await gameKey(), state.get('map')!)
+    expect(map.height).toBeLessThanOrEqual(16383)
+    // Same proportions as the original
+    expect(map.width / map.height).toBeCloseTo(4000 / 20000, 2)
   })
 
   it('a fog change sends only the fog', async () => {
