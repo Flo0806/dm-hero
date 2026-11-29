@@ -209,7 +209,7 @@ watch(
 )
 
 watch(
-  () => entitiesStore.npcs,
+  () => entitiesStore.activeNpcs,
   (npcs) => {
     if (npcs) {
       availableNpcs.value = npcs.map(n => ({ id: n.id, name: n.name }))

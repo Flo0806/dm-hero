@@ -28,6 +28,12 @@ describe('entities store - withoutArchived', () => {
     expect(store.withoutArchived(results).map(e => e.id)).toEqual([1, 3])
   })
 
+  it('keeps the one archived entity a field already holds, so it shows its name', () => {
+    const store = useEntitiesStore()
+    expect(store.withoutArchived(results, 2).map(e => e.id)).toEqual([1, 2, 3])
+    expect(store.withoutArchived(results, null).map(e => e.id)).toEqual([1, 3])
+  })
+
   it('keeps archived entities when the toggle is on', () => {
     const store = useEntitiesStore()
     store.showArchived = true
@@ -57,5 +63,23 @@ describe('entities store - visibleFolderCount', () => {
     expect(store.visibleFolderCount(folder)).toBe(2)
     store.showArchived = true
     expect(store.visibleFolderCount(folder)).toBe(3)
+  })
+})
+
+// Dropdowns that link entities are fed from these lists
+describe('entities store - lists for select fields', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('follow the archive toggle', () => {
+    const store = useEntitiesStore()
+    const list = [{ id: 1, name: 'Aktiv', archived_at: null }, { id: 2, name: 'Archiviert', archived_at: '2026-10-01 12:00:00' }]
+    Object.assign(store, { npcs: list, factions: list, locations: list, items: list, lore: list, players: list })
+    const selects = () => [store.npcsForSelect, store.factionsForSelect, store.locationsForSelect, store.itemsForSelect, store.loreForSelect, store.playersForSelect]
+
+    for (const options of selects()) expect(options.map(o => o.id)).toEqual([1])
+    store.showArchived = true
+    for (const options of selects()) expect(options.map(o => o.id)).toEqual([1, 2])
   })
 })

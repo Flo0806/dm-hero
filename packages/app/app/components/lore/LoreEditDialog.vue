@@ -607,25 +607,25 @@ const previewImageTitle = ref('')
 // Computed: Available entities from store (sorted alphabetically)
 // ============================================================================
 const availableNpcs = computed(() =>
-  entitiesStore.npcs
+  entitiesStore.activeNpcs
     .map(n => ({ id: n.id, name: n.name, image_url: n.image_url }))
     .sort((a, b) => a.name.localeCompare(b.name)),
 )
 
 const availableFactions = computed(() =>
-  entitiesStore.factions
+  entitiesStore.activeFactions
     .map(f => ({ id: f.id, name: f.name, image_url: f.image_url }))
     .sort((a, b) => a.name.localeCompare(b.name)),
 )
 
 const itemsForSelect = computed(() =>
-  entitiesStore.items
+  entitiesStore.activeItems
     .map(i => ({ title: i.name, value: i.id }))
     .sort((a, b) => a.title.localeCompare(b.title)),
 )
 
 const locationsForSelect = computed(() =>
-  entitiesStore.locations
+  entitiesStore.activeLocations
     .map(l => ({ title: l.name, value: l.id }))
     .sort((a, b) => a.title.localeCompare(b.title)),
 )

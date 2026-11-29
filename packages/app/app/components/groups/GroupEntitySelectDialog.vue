@@ -101,12 +101,14 @@ import type { GroupMember } from '~~/types/group'
 
 const { t } = useI18n()
 const campaignStore = useCampaignStore()
+const entitiesStore = useEntitiesStore()
 
 interface Entity {
   id: number
   name: string
   description?: string | null
   image_url?: string | null
+  archived_at?: string | null
 }
 
 interface Props {
@@ -211,7 +213,7 @@ async function loadEntities(search?: string) {
   }
 
   const data = await $fetch<Entity[]>(endpoint, { query })
-  entities.value = data
+  entities.value = entitiesStore.withoutArchived(data)
   loading.value = false
   searching.value = false
 }

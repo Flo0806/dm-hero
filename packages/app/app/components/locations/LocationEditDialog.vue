@@ -409,7 +409,7 @@ const linkedLore = ref<LinkedLore[]>([])
 // Use entity_id to filter out already linked entities
 const availableNpcs = computed(() => {
   const linkedEntityIds = new Set(linkedNpcs.value.map(n => n.entity_id))
-  return (entitiesStore.npcs || [])
+  return (entitiesStore.activeNpcs || [])
     .filter(npc => !linkedEntityIds.has(npc.id))
     .map(npc => ({ id: npc.id, name: npc.name }))
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -417,7 +417,7 @@ const availableNpcs = computed(() => {
 
 const availableItems = computed(() => {
   const linkedEntityIds = new Set(linkedItems.value.map(i => i.entity_id))
-  return (entitiesStore.items || [])
+  return (entitiesStore.activeItems || [])
     .filter(item => !linkedEntityIds.has(item.id))
     .map(item => ({ id: item.id, name: item.name }))
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -425,7 +425,7 @@ const availableItems = computed(() => {
 
 const availableLore = computed(() => {
   const linkedEntityIds = new Set(linkedLore.value.map(l => l.entity_id))
-  return (entitiesStore.lore || [])
+  return (entitiesStore.activeLore || [])
     .filter(lore => !linkedEntityIds.has(lore.id))
     .map(lore => ({ id: lore.id, name: lore.name }))
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -433,11 +433,11 @@ const availableLore = computed(() => {
 
 const availableParentLocations = computed(() => {
   if (!entitiesStore.locations) return []
-  // Exclude current location to prevent circular reference
-  const filtered = location.value
-    ? entitiesStore.locations.filter(loc => loc.id !== location.value?.id)
-    : entitiesStore.locations
-  return [...filtered].sort((a, b) => a.name.localeCompare(b.name))
+  // Without this location (no circular reference). An archived parent that is
+  // already set stays in the list.
+  return entitiesStore.withoutArchived(entitiesStore.locations, form.value.parentLocationId)
+    .filter(loc => loc.id !== location.value?.id)
+    .sort((a, b) => a.name.localeCompare(b.name))
 })
 
 // Item relation type suggestions from TypeScript types

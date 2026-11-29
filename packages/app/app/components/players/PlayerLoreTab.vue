@@ -207,7 +207,7 @@ watch(
 )
 
 watch(
-  () => entitiesStore.lore,
+  () => entitiesStore.activeLore,
   (storeLore) => {
     if (storeLore) {
       availableLore.value = storeLore.map(l => ({ id: l.id, name: l.name }))

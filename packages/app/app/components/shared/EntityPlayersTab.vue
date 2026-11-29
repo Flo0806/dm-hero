@@ -220,7 +220,7 @@ watch(
 
 // Load available players from store
 watch(
-  () => entitiesStore.players,
+  () => entitiesStore.activePlayers,
   (players) => {
     if (players) {
       availablePlayers.value = players.map(p => ({
