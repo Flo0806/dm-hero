@@ -18,6 +18,8 @@ export default defineNuxtConfig({
     head: {
       link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     },
+    // Short fade between pages (animations.css). Needs one root element per page.
+    pageTransition: { name: 'page', mode: 'out-in' },
   },
 
   css: [

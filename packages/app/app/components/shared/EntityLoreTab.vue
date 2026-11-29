@@ -37,7 +37,7 @@
       <v-list-item v-for="lore in linkedLore" :key="lore.id" class="mb-2" border>
         <template #prepend>
           <v-avatar v-if="lore.image_url" size="48" rounded="lg" class="mr-3">
-            <v-img :src="`/uploads/${lore.image_url}`" />
+            <v-img :src="uploadUrl(lore.image_url, 'avatar')" />
           </v-avatar>
           <v-avatar v-else size="48" rounded="lg" class="mr-3" color="surface-variant">
             <v-icon icon="mdi-book-open-variant" />

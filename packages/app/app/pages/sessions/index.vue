@@ -53,7 +53,7 @@
           <!-- Cover Image (if available) -->
           <v-img
             v-if="session.cover_image_url"
-            :src="`/uploads/${session.cover_image_url}`"
+            :src="uploadUrl(session.cover_image_url, 'card')"
             height="160"
             cover
             class="session-cover"
@@ -421,7 +421,7 @@
                       <v-avatar size="40" class="mr-3">
                         <v-img
                           v-if="player.image_url"
-                          :src="`/uploads/${player.image_url}`"
+                          :src="uploadUrl(player.image_url, 'avatar')"
                         />
                         <v-icon v-else>mdi-account</v-icon>
                       </v-avatar>

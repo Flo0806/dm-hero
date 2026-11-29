@@ -2,7 +2,7 @@
   <v-list-item class="px-0">
     <template #prepend>
       <v-avatar color="primary" variant="tonal" class="me-3">
-        <v-img v-if="player.player_entity_image_url" :src="`/uploads/${player.player_entity_image_url}`" :alt="player.name" />
+        <v-img v-if="player.player_entity_image_url" :src="uploadUrl(player.player_entity_image_url, 'avatar')" :alt="player.name" />
         <span v-else class="text-title-medium">{{ player.name.charAt(0).toUpperCase() }}</span>
       </v-avatar>
     </template>

@@ -28,7 +28,7 @@
         :style="npc.image_url ? 'cursor: pointer;' : ''"
         @click.stop="npc.image_url ? openImagePreview() : null"
       >
-        <v-img v-if="npc.image_url" :src="`/uploads/${npc.image_url}`" cover />
+        <v-img v-if="npc.image_url" :src="uploadUrl(npc.image_url, 'avatar')" cover />
         <v-icon v-else icon="mdi-account" size="40" color="grey" />
       </v-avatar>
 

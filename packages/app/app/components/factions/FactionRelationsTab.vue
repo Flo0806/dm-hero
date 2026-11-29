@@ -10,7 +10,7 @@
       >
         <template #prepend>
           <v-avatar v-if="relation.image_url" size="40" class="mr-3">
-            <v-img :src="`/uploads/${relation.image_url}`" />
+            <v-img :src="uploadUrl(relation.image_url, 'avatar')" />
           </v-avatar>
           <v-icon v-else icon="mdi-account-group" color="primary" />
         </template>

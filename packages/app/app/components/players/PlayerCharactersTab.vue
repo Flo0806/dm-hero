@@ -7,7 +7,7 @@
       <v-list-item v-for="npc in characters" :key="npc.relation_id" class="mb-2" border>
         <template #prepend>
           <v-avatar v-if="npc.image_url" size="48" rounded="lg" class="mr-3">
-            <v-img :src="`/uploads/${npc.image_url}`" />
+            <v-img :src="uploadUrl(npc.image_url, 'avatar')" />
           </v-avatar>
           <v-avatar v-else size="48" rounded="lg" class="mr-3" color="surface-variant">
             <v-icon icon="mdi-account" />

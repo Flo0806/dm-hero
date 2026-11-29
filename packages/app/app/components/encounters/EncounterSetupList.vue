@@ -4,7 +4,7 @@
       <v-list-item v-for="p in participants" :key="p.id">
         <template #prepend>
           <v-avatar :color="p.entity_type === 'Player' ? 'cyan-lighten-4' : 'blue-lighten-4'" size="36" class="mr-3">
-            <v-img v-if="p.entity_image" :src="`/uploads/${p.entity_image}`" />
+            <v-img v-if="p.entity_image" :src="uploadUrl(p.entity_image, 'avatar')" />
             <v-icon v-else size="20">{{ p.entity_type === 'Player' ? 'mdi-account-star' : 'mdi-account' }}</v-icon>
           </v-avatar>
         </template>

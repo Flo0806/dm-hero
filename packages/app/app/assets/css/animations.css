@@ -31,3 +31,25 @@
     }
   }
 }
+
+/* Page change: a quick fade with a slight lift, nothing playful */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+}

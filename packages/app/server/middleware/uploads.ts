@@ -2,6 +2,8 @@ import { join } from 'node:path'
 import { stat } from 'node:fs/promises'
 import { createReadStream } from 'node:fs'
 import { getUploadPath } from '../utils/paths'
+import { ensureThumbnail, THUMB_SOURCE } from '../utils/thumbnails'
+import { isThumbSize } from '~~/types/uploads'
 
 /**
  * Middleware to serve uploaded files from the uploads directory
@@ -66,6 +68,22 @@ export default defineEventHandler(async (event) => {
     }
 
     const contentType = contentTypes[ext || ''] || 'application/octet-stream'
+
+    // ?size=avatar|card: a small webp for lists instead of the full image
+    const size = url.searchParams.get('size')
+    if (isThumbSize(size) && THUMB_SOURCE.test(filename)) {
+      try {
+        const thumb = await ensureThumbnail(uploadsDir, filename, size)
+        setHeader(event, 'Content-Type', 'image/webp')
+        setHeader(event, 'Content-Length', (await stat(thumb)).size)
+        setHeader(event, 'Cache-Control', 'public, max-age=31536000')
+        return sendStream(event, createReadStream(thumb))
+      }
+      catch (error) {
+        // A broken or unusual image: the original still works
+        console.error(`[Uploads] Thumbnail for ${filename} failed:`, error)
+      }
+    }
 
     setHeader(event, 'Content-Type', contentType)
     setHeader(event, 'Content-Length', stats.size)

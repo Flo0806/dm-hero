@@ -10,7 +10,7 @@
       <v-list-item v-for="relation in relations" :key="relation.id" class="mb-2" border>
         <template #prepend>
           <v-avatar v-if="relation.image_url" size="48">
-            <v-img :src="`/uploads/${relation.image_url}`" />
+            <v-img :src="uploadUrl(relation.image_url, 'avatar')" />
           </v-avatar>
           <v-icon v-else :icon="icon" color="primary" />
         </template>

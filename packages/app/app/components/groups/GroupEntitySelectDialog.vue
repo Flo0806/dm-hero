@@ -52,7 +52,7 @@
                 @update:model-value="!isAlreadyInGroup(entity.id) && toggleEntity(entity.id)"
               />
               <v-avatar :color="getAvatarColor(selectedType)" size="40" class="ml-2">
-                <v-img v-if="entity.image_url" :src="`/uploads/${entity.image_url}`" />
+                <v-img v-if="entity.image_url" :src="uploadUrl(entity.image_url, 'avatar')" />
                 <v-icon v-else>{{ getEntityIcon(selectedType) }}</v-icon>
               </v-avatar>
             </template>

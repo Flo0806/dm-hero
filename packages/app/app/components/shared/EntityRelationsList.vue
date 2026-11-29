@@ -22,7 +22,7 @@
         <!-- Avatar -->
         <template #prepend>
           <v-avatar :color="getAvatarColor()" size="48">
-            <v-img v-if="entity.image_url" :src="`/uploads/${entity.image_url}`" />
+            <v-img v-if="entity.image_url" :src="uploadUrl(entity.image_url, 'avatar')" />
             <v-icon v-else>{{ getIcon(entity) }}</v-icon>
           </v-avatar>
         </template>

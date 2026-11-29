@@ -13,7 +13,7 @@
         <!-- Map preview -->
         <div v-if="primaryMap" class="position-relative overflow-hidden rounded-lg mb-3">
           <v-img
-            :src="`/uploads/${primaryMap.image_url}`"
+            :src="uploadUrl(primaryMap.image_url, 'card')"
             :aspect-ratio="16/9"
             cover
             class="rounded"

@@ -28,7 +28,7 @@
         :style="faction.image_url ? 'cursor: pointer;' : ''"
         @click.stop="faction.image_url ? openImagePreview() : null"
       >
-        <v-img v-if="faction.image_url" :src="`/uploads/${faction.image_url}`" cover />
+        <v-img v-if="faction.image_url" :src="uploadUrl(faction.image_url, 'avatar')" cover />
         <v-icon v-else icon="mdi-shield-account" size="40" color="grey" />
       </v-avatar>
 
