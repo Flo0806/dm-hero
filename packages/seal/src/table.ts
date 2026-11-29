@@ -111,7 +111,8 @@ export interface HandoutContent {
 
 /** Keeps a relay from being flooded: text size, file size, handouts per game */
 export const HANDOUT_TEXT_MAX = 100_000
-export const HANDOUT_FILE_MAX = 2 * 1024 * 1024 - 1024
+// Below the relay's 8 MB per file
+export const HANDOUT_FILE_MAX = 8 * 1024 * 1024 - 1024
 export const HANDOUTS_PER_GAME = 100
 
 export function isHandoutContent(value: unknown): value is HandoutContent {

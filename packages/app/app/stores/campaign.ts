@@ -59,14 +59,15 @@ export const useCampaignStore = defineStore('campaign', {
         maxAge: 60 * 60 * 24 * 365, // 1 year
       })
       activeCampaignId.value = String(campaignId)
+      // Taken before the await: after it, useCookie has no app context (NUXT_E1001)
+      const activeCampaignName = useCookie('activeCampaignName', {
+        maxAge: 60 * 60 * 24 * 365, // 1 year
+      })
 
       // Load campaign details
       await this.loadCurrentCampaign()
 
       // Store campaign name in cookie (either from parameter or from loaded campaign)
-      const activeCampaignName = useCookie('activeCampaignName', {
-        maxAge: 60 * 60 * 24 * 365, // 1 year
-      })
       activeCampaignName.value = campaignName || this.currentCampaign?.name || ''
     },
 
@@ -83,6 +84,8 @@ export const useCampaignStore = defineStore('campaign', {
     // Load current campaign details
     async loadCurrentCampaign() {
       if (!this.activeCampaignId) return
+      // Clearing touches cookies, which need the app context the await loses
+      const nuxtApp = useNuxtApp()
 
       try {
         const campaign = await $fetch<Campaign>(`/api/campaigns/${this.activeCampaignId}`)
@@ -91,7 +94,7 @@ export const useCampaignStore = defineStore('campaign', {
       catch (error) {
         console.error('Failed to load current campaign:', error)
         // If campaign doesn't exist, clear everything including cookies
-        this.clearActiveCampaign()
+        nuxtApp.runWithContext(() => this.clearActiveCampaign())
       }
     },
 

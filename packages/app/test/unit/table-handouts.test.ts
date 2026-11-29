@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import type Database from 'better-sqlite3'
 import {
   createGameKeys, decryptFile, derivePairKey, exportPublicKey, generateExchangeKeyPair, importExchangePublicKey,
-  importVerifyKey, open, type Envelope, type HandoutContent, type StoredGameKeys,
+  HANDOUT_FILE_MAX, importVerifyKey, open, type Envelope, type HandoutContent, type StoredGameKeys,
 } from '@dm-hero/seal'
 import { getTestDb } from '../utils/test-db'
 
@@ -112,7 +112,7 @@ describe('handouts', () => {
     expect(Object.keys(sent!).sort()).toEqual([String(anna.playerId), String(ben.playerId)].sort())
   })
 
-  it('a PDF is uploaded once, encrypted; over 2 MB is refused', async () => {
+  it('a PDF is uploaded once, encrypted; over 8 MB is refused', async () => {
     const anna = await addPlayerWithDevice('Anna')
     writeFileSync(join(uploadDir, 'karte.pdf'), Buffer.from('%PDF-1.4 tiny'))
     handOut(addDocument('Karte', { pdf: 'karte.pdf' }), 'all')
@@ -123,11 +123,18 @@ describe('handouts', () => {
     const bytes = await decryptFile(files.get(content.file!.fileId)! as Uint8Array<ArrayBuffer>, content.file!)
     expect(Buffer.from(bytes).toString()).toBe('%PDF-1.4 tiny')
 
-    writeFileSync(join(uploadDir, 'riesig.pdf'), Buffer.alloc(3 * 1024 * 1024))
+    // Right at the limit: still fits the relay's 8 MiB per file once encrypted
+    writeFileSync(join(uploadDir, 'grenze.pdf'), Buffer.alloc(HANDOUT_FILE_MAX))
+    handOut(addDocument('Grenze', { pdf: 'grenze.pdf' }), 'all')
+    await syncTableHandouts(db, tableId)
+    expect(files.size).toBe(2)
+    expect(Math.max(...[...files.values()].map(f => f.length))).toBeLessThanOrEqual(8 * 1024 * 1024)
+
+    writeFileSync(join(uploadDir, 'riesig.pdf'), Buffer.alloc(9 * 1024 * 1024))
     const big = handOut(addDocument('Riesig', { pdf: 'riesig.pdf' }), 'all')
     const errors = await syncTableHandouts(db, tableId)
     expect((errors.get(big) as { statusCode?: number }).statusCode).toBe(413)
-    expect(files.size).toBe(1)
+    expect(files.size).toBe(2)
   })
 
   it('a deleted document is withdrawn from the players', async () => {

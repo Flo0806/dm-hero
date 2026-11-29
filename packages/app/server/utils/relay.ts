@@ -26,8 +26,16 @@ export async function createRelayGame(dmPublicKeys: { signing: string, exchange:
       body: { dmPublicKeys },
     })
   }
-  catch {
-    throw createError({ statusCode: 502, message: 'Player server not reachable' })
+  catch (error) {
+    // The page only shows "not reachable"; which server and why belongs in the log
+    console.error(`[Relay] Creating the game on ${relayUrl()} failed:`, error)
+    const status = (error as { statusCode?: number }).statusCode
+    throw createError({
+      statusCode: 502,
+      message: status
+        ? `Player server answered ${status} (${useRuntimeConfig().public.stagingUrl})`
+        : `Player server not reachable (${useRuntimeConfig().public.stagingUrl})`,
+    })
   }
 }
 
@@ -166,9 +174,15 @@ export async function putRelayFile(auth: RelayAuth, fileId: string, ciphertext: 
     })
   }
   catch (error) {
-    const status = (error as { statusCode?: number }).statusCode
-    if (status === 413) throw createError({ statusCode: 413, message: 'Storage limit of this game reached' })
-    throw error
+    const { statusCode, data } = error as { statusCode?: number, data?: { message?: string } }
+    if (statusCode !== 413) throw error
+    // The relay refuses a file for two reasons; the DM can only act on the right one
+    const storageFull = data?.message?.includes('Storage limit') ?? false
+    throw createError({
+      statusCode: 413,
+      message: storageFull ? 'Storage limit of this game reached' : 'File too large for the game table',
+      data: { code: storageFull ? 'STORAGE_FULL' : 'FILE_TOO_LARGE' },
+    })
   }
 }
 

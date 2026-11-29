@@ -1172,7 +1172,7 @@ function sanitizeHtml(html: string): string {
 
   // Helper to build entity badge HTML
   const buildBadge = (type: string, id: string, entityId: number) => {
-    const name = resolveEntityName(type, entityId)
+    const name = escapeHtml(resolveEntityName(type, entityId))
     const icon = getEntityIcon(type)
     const color = getEntityColor(type)
 
@@ -1183,7 +1183,7 @@ function sanitizeHtml(html: string): string {
       const humanName = resolvePlayerHumanName(entityId)
       if (humanName) {
         // Spielername groß, Character-Name klein in Klammern
-        displayHtml = `${humanName} <span style="font-size: 0.75rem; opacity: 0.8;">(${name})</span>`
+        displayHtml = `${escapeHtml(humanName)} <span style="font-size: 0.75rem; opacity: 0.8;">(${name})</span>`
       }
       else {
         // Kein Spielername - Character name kursiv
