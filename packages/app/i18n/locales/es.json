@@ -1764,7 +1764,14 @@
     "relationNotes": "Notas de la relación",
     "betaWarning": "Estas funciones están en beta. Haz primero una copia de seguridad de tu base de datos.",
     "backupSettings": "Ir a los ajustes de copia de seguridad",
-    "new": "Nuevo"
+    "new": "Nuevo",
+    "unsaved": {
+      "title": "Cambios sin guardar",
+      "text": "Tienes cambios que aún no se han guardado. ¿Qué quieres hacer con ellos?",
+      "keepEditing": "Seguir editando",
+      "discard": "Descartar",
+      "saveAndClose": "Guardar y cerrar"
+    }
   },
   "groups": {
     "title": "Grupos",

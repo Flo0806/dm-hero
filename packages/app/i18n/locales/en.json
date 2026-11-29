@@ -1764,7 +1764,14 @@
     "relationNotes": "Relation Notes",
     "betaWarning": "These features are in beta. Please create a backup of your database first.",
     "backupSettings": "Go to Backup Settings",
-    "new": "New"
+    "new": "New",
+    "unsaved": {
+      "title": "Unsaved changes",
+      "text": "You have changes that are not saved yet. What should happen to them?",
+      "keepEditing": "Keep editing",
+      "discard": "Discard",
+      "saveAndClose": "Save and close"
+    }
   },
   "groups": {
     "title": "Groups",

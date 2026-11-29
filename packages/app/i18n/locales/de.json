@@ -1764,7 +1764,14 @@
     "relationNotes": "Notizen zur Beziehung",
     "betaWarning": "Diese Funktionen sind in der Beta-Phase. Bitte erstelle vorher ein Backup deiner Datenbank.",
     "backupSettings": "Zu Backup-Einstellungen",
-    "new": "Neu"
+    "new": "Neu",
+    "unsaved": {
+      "title": "Ungespeicherte Änderungen",
+      "text": "Du hast Änderungen, die noch nicht gespeichert sind. Was soll damit geschehen?",
+      "keepEditing": "Weiter bearbeiten",
+      "discard": "Verwerfen",
+      "saveAndClose": "Speichern und schließen"
+    }
   },
   "groups": {
     "title": "Gruppen",

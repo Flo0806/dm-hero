@@ -623,7 +623,7 @@
 
         <v-card-actions>
           <v-spacer />
-          <v-btn variant="text" :disabled="saving || uploadingAudio || generatingImage" @click="closeDialog">
+          <v-btn variant="text" :disabled="saving || uploadingAudio || generatingImage" @click="requestClose">
             {{ $t('common.cancel') }}
           </v-btn>
           <v-btn
@@ -637,6 +637,14 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+
+    <SharedUnsavedChangesDialog
+      v-model="showUnsavedDialog"
+      :can-save="!!sessionForm.title"
+      :saving="saving"
+      @discard="discardAndLeave"
+      @save="saveAndLeave"
+    />
 
     <!-- View Session Dialog -->
     <v-dialog v-model="showViewDialog" max-width="900" scrollable>
@@ -1334,6 +1342,9 @@ async function editSession(session: Session) {
   }
   finally {
     loadingAttendance.value = false
+    // The loaded attendance is the saved state. Only that part: what the user
+    // typed while it was loading stays unsaved.
+    unsaved.markSaved('attendance')
   }
 }
 
@@ -1475,6 +1486,65 @@ function insertImageFromGallery(image: string) {
   }
 
   showImageGallery.value = false
+}
+
+// ---------------------------------------------------------------------------
+// Unsaved input: ask before the dialog closes or the page is left
+// ---------------------------------------------------------------------------
+const unsaved = useUnsavedGuard(() => ({
+  form: sessionForm.value,
+  start: inGameDateStart.value,
+  end: inGameDateEnd.value,
+  useInGameDate: useInGameDate.value,
+  attendance: sessionAttendance.value,
+}))
+const showUnsavedDialog = ref(false)
+// Where the user wanted to go when the question came up
+let pendingRoute: string | null = null
+
+// "Keep editing" also drops where the user wanted to go
+watch(showUnsavedDialog, (open) => {
+  if (!open) pendingRoute = null
+})
+
+// A new session opens straight from the template; an edited one is marked again once
+// its data is loaded. After the next tick: the date picker fills in today's in-game
+// date when it mounts, which is a default and not the user's input.
+watch(showCreateDialog, async (open) => {
+  if (!open) return
+  await nextTick()
+  unsaved.markSaved()
+})
+
+function requestClose() {
+  if (unsaved.isDirty()) showUnsavedDialog.value = true
+  else closeDialog()
+}
+
+onBeforeRouteLeave((to) => {
+  if (!showCreateDialog.value || !unsaved.isDirty()) return true
+  pendingRoute = to.fullPath
+  showUnsavedDialog.value = true
+  return false
+})
+
+function leave() {
+  showUnsavedDialog.value = false
+  const route = pendingRoute
+  pendingRoute = null
+  if (route) router.push(route)
+}
+
+function discardAndLeave() {
+  closeDialog()
+  leave()
+}
+
+async function saveAndLeave() {
+  await saveSession()
+  // Still open: saving failed, the input stays
+  if (showCreateDialog.value) showUnsavedDialog.value = false
+  else leave()
 }
 
 function closeDialog() {
