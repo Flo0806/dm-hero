@@ -4,9 +4,17 @@
     "description": "DM Hero is the free, open-source campaign manager for Dungeon Masters. Organize NPCs, locations, items and sessions – and share them live with your players at the game table, end-to-end encrypted."
   },
   "highlights": {
+    "scenario": {
+      "title": "Plan your campaign",
+      "subtitle": "NEW: Scenario – arcs, chapters and scenes as a tree, linked to sessions, encounters and maps"
+    },
+    "mapFolders": {
+      "title": "Map folders & sharper player maps",
+      "subtitle": "Sort your maps into folders – and your players zoom into shared maps with up to 4096 px"
+    },
     "gameTable": {
       "title": "Share with Your Players",
-      "subtitle": "NEW: the game table – your players join on their phones and see everything you share, live and end-to-end encrypted"
+      "subtitle": "The game table – your players join on their phones and see everything you share, live and end-to-end encrypted"
     },
     "fogMaps": {
       "title": "Maps with Fog of War",
@@ -127,6 +135,10 @@
     "title": "Everything You Need to Run Epic Campaigns",
     "subtitle": "DM Hero gives you all the tools to organize, search, and enhance your tabletop adventures",
     "items": {
+      "scenario": {
+        "title": "Scenario",
+        "description": "Prepare your campaign as a tree: arcs, chapters, scenes and notes with hook, read-aloud text, GM secrets and outcomes. Linked to sessions, encounters and maps – an AI assistant can build the outline for you."
+      },
       "gameTable": {
         "title": "Game Table",
         "description": "Your players join at table.dm-hero.com with code + PIN – no account. Share NPCs, locations, items and lore live, with aliases and reveal moments. End-to-end encrypted."
