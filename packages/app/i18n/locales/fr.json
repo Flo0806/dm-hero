@@ -1764,7 +1764,14 @@
     "relationNotes": "Notes sur la relation",
     "betaWarning": "Ces fonctionnalités sont en bêta. Veuillez d'abord créer une sauvegarde de votre base de données.",
     "backupSettings": "Aller aux paramètres de sauvegarde",
-    "new": "Nouveau"
+    "new": "Nouveau",
+    "unsaved": {
+      "title": "Modifications non enregistrées",
+      "text": "Vous avez des modifications qui ne sont pas encore enregistrées. Que voulez-vous en faire ?",
+      "keepEditing": "Continuer la modification",
+      "discard": "Abandonner",
+      "saveAndClose": "Enregistrer et fermer"
+    }
   },
   "groups": {
     "title": "Groupes",

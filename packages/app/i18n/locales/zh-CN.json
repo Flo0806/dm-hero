@@ -1764,7 +1764,14 @@
     "relationNotes": "相关笔记",
     "betaWarning": "这些功能尚处于测试阶段。请先创建数据库的备份。",
     "backupSettings": "转到备份设置",
-    "new": "新"
+    "new": "新",
+    "unsaved": {
+      "title": "未保存的更改",
+      "text": "你有尚未保存的更改。要如何处理？",
+      "keepEditing": "继续编辑",
+      "discard": "放弃",
+      "saveAndClose": "保存并关闭"
+    }
   },
   "groups": {
     "title": "团体",
