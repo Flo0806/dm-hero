@@ -1342,8 +1342,9 @@ async function editSession(session: Session) {
   }
   finally {
     loadingAttendance.value = false
-    // What is loaded now is the saved state
-    unsaved.markSaved()
+    // The loaded attendance is the saved state. Only that part: what the user
+    // typed while it was loading stays unsaved.
+    unsaved.markSaved('attendance')
   }
 }
 

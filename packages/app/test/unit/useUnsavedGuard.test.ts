@@ -39,6 +39,20 @@ describe('useUnsavedGuard', () => {
     expect(guard.isDirty()).toBe(false)
   })
 
+  it('marking one part as saved keeps edits made elsewhere in the meantime', () => {
+    const { form, attendance, guard } = setup()
+    guard.markSaved()
+
+    // The user types while the attendance is still loading
+    form.value.notes = 'typed during loading'
+    attendance.value[7] = false
+    guard.markSaved('attendance')
+
+    expect(guard.isDirty()).toBe(true)
+    form.value.notes = ''
+    expect(guard.isDirty()).toBe(false)
+  })
+
   it('is not dirty before anything was marked: nothing is open yet', () => {
     expect(setup().guard.isDirty()).toBe(false)
   })
