@@ -8,13 +8,15 @@
  * `easter_egg` is an optional key from the animation pool (see FOLDER_EASTER_EGGS).
  */
 
-export type EntityFolderType = 'npc' | 'item' | 'faction' | 'lore'
+// 'map' folders hold campaign maps (campaign_maps.folder_id), all others hold entities
+export type EntityFolderType = 'npc' | 'item' | 'faction' | 'lore' | 'map'
 
 export const FOLDER_ENTITY_TYPES: readonly EntityFolderType[] = [
   'npc',
   'item',
   'faction',
   'lore',
+  'map',
 ] as const
 
 export interface EntityFolder {

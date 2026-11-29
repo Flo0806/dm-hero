@@ -133,7 +133,8 @@ export const useFoldersStore = defineStore('folders', () => {
     toFolderId: number | null,
   ): Promise<void> {
     if (fromFolderId === toFolderId) return
-    await $fetch(`/api/entities/${entityId}/folder`, {
+    // Maps are not entities and have a route of their own
+    await $fetch(`/api/${entityType === 'map' ? 'maps' : 'entities'}/${entityId}/folder`, {
       method: 'PATCH',
       body: { folder_id: toFolderId },
     })

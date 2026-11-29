@@ -16,6 +16,8 @@ export interface CampaignMap {
   created_at: string
   updated_at: string
   deleted_at: string | null
+  /** Folder the map is sorted into (entity_folders with entity_type 'map') */
+  folder_id?: number | null
   // Computed
   _markerCount?: number
   _versions?: CampaignMap[]

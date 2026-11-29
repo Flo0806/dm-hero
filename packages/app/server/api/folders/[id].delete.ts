@@ -30,6 +30,9 @@ export default defineEventHandler((event): { success: true } => {
       `${subtreeCte} UPDATE entities SET folder_id = NULL WHERE folder_id IN (SELECT id FROM folder_subtree)`,
     ).run(id)
     db.prepare(
+      `${subtreeCte} UPDATE campaign_maps SET folder_id = NULL WHERE folder_id IN (SELECT id FROM folder_subtree)`,
+    ).run(id)
+    db.prepare(
       `${subtreeCte} UPDATE entity_folders SET deleted_at = datetime('now') WHERE id IN (SELECT id FROM folder_subtree)`,
     ).run(id)
     db.exec('COMMIT')

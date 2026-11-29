@@ -10,51 +10,70 @@
         </template>
       </UiPageHeader>
 
+      <!-- Folders -->
+      <SharedFolderRow
+        v-if="activeCampaignId && !openedFolder"
+        :campaign-id="Number(activeCampaignId)"
+        entity-type="map"
+        @open="openedFolderId = $event.id"
+        @folder-deleted="onFolderDeleted"
+      />
+
+      <!-- Folder open view -->
+      <SharedFolderOpenView v-if="openedFolder" :folder="openedFolder" @close="openedFolderId = null">
+        <template #contents>
+          <v-row v-if="mapsInOpenFolder.length > 0">
+            <v-col v-for="map in mapsInOpenFolder" :key="map.id" cols="12" md="4">
+              <MapsMapCard :map="map" @open="selectMap" @edit="editMap" @delete="deleteMap" @moved="onMapMoved" @move-error="onMapMoveError" />
+            </v-col>
+          </v-row>
+          <div v-else class="text-center text-medium-emphasis py-6">
+            {{ $t('folders.emptyContents') }}
+          </div>
+        </template>
+        <template #pool>
+          <div v-if="mapsWithoutFolder.length === 0" class="text-center text-medium-emphasis py-4">
+            {{ $t('folders.emptyPool') }}
+          </div>
+          <v-row v-else>
+            <v-col v-for="map in mapsWithoutFolder" :key="map.id" cols="12" sm="6" md="4" lg="3">
+              <div class="d-flex align-center ga-1">
+                <SharedCompactEntityCard
+                  :entity="{ id: map.id, name: map.name, image_url: map.image_url, subtitle: map.version_name }"
+                  fallback-icon="mdi-map"
+                  class="flex-grow-1"
+                  style="min-width: 0"
+                  @open="selectMap(map)"
+                />
+                <v-btn
+                  icon="mdi-folder-arrow-left-outline"
+                  size="small"
+                  variant="text"
+                  color="primary"
+                  :title="$t('folders.moveHere')"
+                  @click="moveIntoOpenFolder(map)"
+                />
+              </div>
+            </v-col>
+          </v-row>
+        </template>
+      </SharedFolderOpenView>
+
       <!-- Maps List -->
-      <v-row v-if="loading">
+      <v-row v-else-if="loading">
         <v-col v-for="i in 3" :key="i" cols="12" md="4">
           <v-skeleton-loader type="card" />
         </v-col>
       </v-row>
 
-      <v-row v-else-if="maps.length > 0">
-        <v-col v-for="map in maps" :key="map.id" cols="12" md="4">
-          <v-card hover class="map-card" @click="selectMap(map)">
-            <v-img
-              :src="`/uploads/${map.image_url}`"
-              height="200"
-              cover
-              class="bg-grey-darken-3"
-            >
-              <template #placeholder>
-                <div class="d-flex align-center justify-center fill-height">
-                  <v-progress-circular indeterminate />
-                </div>
-              </template>
-            </v-img>
-            <div class="map-card-content">
-              <v-card-title class="map-card-title">{{ map.name }}</v-card-title>
-              <v-card-subtitle class="map-card-subtitle">
-                {{ map.version_name || '&nbsp;' }}
-              </v-card-subtitle>
-              <v-card-text class="map-card-description">
-                {{ map.description || '&nbsp;' }}
-              </v-card-text>
-            </div>
-            <v-card-actions>
-              <v-chip size="small" prepend-icon="mdi-map-marker">
-                {{ map._markerCount || 0 }} {{ $t('maps.markers') }}
-              </v-chip>
-              <v-spacer />
-              <v-btn icon="mdi-pencil" variant="text" size="small" @click.stop="editMap(map)" />
-              <v-btn icon="mdi-delete" variant="text" size="small" color="error" @click.stop="deleteMap(map)" />
-            </v-card-actions>
-          </v-card>
+      <v-row v-else-if="mapsWithoutFolder.length > 0">
+        <v-col v-for="map in mapsWithoutFolder" :key="map.id" cols="12" md="4">
+          <MapsMapCard :map="map" @open="selectMap" @edit="editMap" @delete="deleteMap" @moved="onMapMoved" @move-error="onMapMoveError" />
         </v-col>
       </v-row>
 
       <v-empty-state
-        v-else
+        v-else-if="maps.length === 0"
         icon="mdi-map"
         :title="$t('maps.noMaps')"
         :text="$t('maps.noMapsText')"
@@ -899,6 +918,50 @@ const pendingAreaChange = ref<{
   oldRadius: number
 } | null>(null)
 
+// ---------------------------------------------------------------------------
+// Folders: a map in a folder shows inside the folder, not on the page
+// ---------------------------------------------------------------------------
+const foldersStore = useFoldersStore()
+const openedFolderId = ref<number | null>(null)
+
+const openedFolder = computed(() => {
+  if (openedFolderId.value === null || !activeCampaignId.value) return null
+  return foldersStore.folders(Number(activeCampaignId.value), 'map').find(f => f.id === openedFolderId.value) ?? null
+})
+const mapsInOpenFolder = computed(() => maps.value.filter(m => m.folder_id === openedFolderId.value))
+const mapsWithoutFolder = computed(() => maps.value.filter(m => !m.folder_id))
+
+function onMapMoved(map: CampaignMap, toFolderId: number | null, folderName: string | null) {
+  map.folder_id = toFolderId
+  snackbarStore.success(toFolderId === null
+    ? t('folders.movedOut', { name: map.name })
+    : t('folders.movedInto', { name: map.name, folder: folderName ?? '' }))
+}
+
+function onMapMoveError(error: unknown) {
+  console.error('Failed to move map:', error)
+  snackbarStore.error(t('folders.moveError'))
+}
+
+async function moveIntoOpenFolder(map: CampaignMap) {
+  const target = openedFolder.value
+  if (!target || !activeCampaignId.value) return
+  try {
+    await foldersStore.moveEntity(Number(activeCampaignId.value), 'map', map.id, map.folder_id ?? null, target.id)
+    onMapMoved(map, target.id, target.name)
+  }
+  catch (error) {
+    onMapMoveError(error)
+  }
+}
+
+// The server put the maps of a deleted folder back on the page
+function onFolderDeleted(folderId: number) {
+  for (const map of maps.value) {
+    if (map.folder_id === folderId) map.folder_id = null
+  }
+}
+
 // Load maps
 async function loadMaps() {
   if (!activeCampaignId.value) return
@@ -1604,6 +1667,7 @@ onUnmounted(() => {
 
 // Reload when campaign changes
 watch(activeCampaignId, () => {
+  openedFolderId.value = null
   loadMaps()
   closeMap() // Close any open map when campaign changes
 })
@@ -1709,35 +1773,4 @@ watch(activeCampaignId, () => {
 }
 
 /* Map selection cards - equal height */
-.map-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.map-card-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.map-card-title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.map-card-subtitle {
-  min-height: 20px;
-}
-
-.map-card-description {
-  flex: 1;
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 48px;
-}
 </style>

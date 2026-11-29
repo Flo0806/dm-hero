@@ -222,7 +222,7 @@ export interface ExportFolder {
   // Folder names are unique per (campaign, entity_type), so (entity_type, name)
   // uniquely identifies a folder within the export. parent_name is reserved
   // for the phase-2 nested-folder feature; phase-1 exports always omit it.
-  entity_type: 'npc' | 'item' | 'faction' | 'lore'
+  entity_type: 'npc' | 'item' | 'faction' | 'lore' | 'map'
   name: string
   parent_name?: string | null
   color?: string | null
@@ -501,6 +501,9 @@ export interface ExportMap {
   max_zoom?: number
   scale_value?: number
   scale_unit?: string
+  // Folder the map is sorted into (by name). The matching entry lives in
+  // `manifest.folders` with entity_type 'map'. Optional for backwards compat.
+  folder_name?: string
   created_at?: string
   updated_at?: string
 }

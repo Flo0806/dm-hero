@@ -2995,6 +2995,17 @@ export const migrations: Migration[] = [
       console.log('✅ Migration 68: Fixed full-text index triggers')
     },
   },
+  {
+    version: 69,
+    name: 'map_folders',
+    /** Maps can live in a folder (entity_folders with entity_type 'map'). */
+    up: (db) => {
+      db.exec('ALTER TABLE campaign_maps ADD COLUMN folder_id INTEGER REFERENCES entity_folders(id) ON DELETE SET NULL')
+      db.exec('CREATE INDEX IF NOT EXISTS idx_campaign_maps_folder ON campaign_maps(folder_id)')
+
+      console.log('✅ Migration 69: Added folders for maps')
+    },
+  },
 ]
 
 export async function runMigrations(db: Database.Database) {
