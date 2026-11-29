@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { useRelayDb, touchGame } from '../server/utils/database'
 import { requirePlayer } from '../server/utils/auth'
 import { cleanupExpired } from '../server/utils/cleanup'
-import { addDmStream } from '../server/utils/presence'
+import { addDmStream, addPlayerStream, sendHeartbeat } from '../server/utils/presence'
 import { rateLimit } from '../server/utils/rateLimit'
 import { sha256 } from '../server/utils/tokens'
 import { runtimeConfig, testCookies } from './setup'
@@ -140,5 +140,19 @@ describe('file upload', () => {
 
   it('refuses a file above 8 MB', async () => {
     await expect(upload(8 * 1024 * 1024 + 1)).rejects.toMatchObject({ statusCode: 413 })
+  })
+})
+
+describe('heartbeat', () => {
+  it('reaches every open DM and player connection, so no proxy cuts an idle one', () => {
+    const sent: string[] = []
+    const stream = (name: string) => ({ push: async (message: { event: string }) => void sent.push(`${name}:${message.event}`), close: async () => {} }) as never
+    addDmStream('beat-game', stream('dm'))
+    addPlayerStream('beat-game', '1', stream('anna'), null)
+    addPlayerStream('beat-game', '2', stream('ben'), null)
+    sent.length = 0
+
+    sendHeartbeat()
+    expect(sent.sort()).toEqual(['anna:heartbeat', 'ben:heartbeat', 'dm:heartbeat'])
   })
 })
