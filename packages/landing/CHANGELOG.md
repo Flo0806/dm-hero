@@ -1,5 +1,13 @@
 # @dm-hero/landing
 
+## 1.8.1
+
+### Patch Changes
+
+- d2b6d07: Landing page and docs for 1.7: Scenario and map folders in the highlights, the feature list and the docs (English and German).
+- d5c74be: PDF handouts at the game table can be up to 8 MB (before: 2 MB). Entity names with special characters are shown as text in link badges instead of being read as HTML. A full game storage now says so instead of "too large". When the player server can't be reached, the log now says which server and why. Opening the app with a campaign that no longer exists no longer throws an error on the server.
+- 3e442b5: Update Nuxt to 4.7 (faster page start and hydration), Vuetify to 4.3, Vue to 3.5.46 and Nuxt i18n to 10.7.
+
 ## 1.8.0
 
 ### Minor Changes
