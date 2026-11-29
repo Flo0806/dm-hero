@@ -122,3 +122,23 @@ describe('removing a player on the relay', () => {
     }
   })
 })
+
+describe('file upload', () => {
+  const upload = async (bytes: number) => {
+    addGame('game-1')
+    ;(globalThis as Record<string, unknown>).readRawBody = async () => Buffer.alloc(bytes)
+    const { default: handler } = await import('../server/api/v1/games/[id]/files/[fileId].put')
+    return (handler as unknown as (event: unknown) => Promise<{ ok: boolean }>)({
+      params: { id: 'game-1', fileId: 'map' },
+      headers: { 'authorization': 'Bearer dm', 'content-length': String(bytes) },
+    })
+  }
+
+  it('takes a detailed map of several MB', async () => {
+    expect(await upload(6 * 1024 * 1024)).toMatchObject({ ok: true })
+  })
+
+  it('refuses a file above 8 MB', async () => {
+    await expect(upload(8 * 1024 * 1024 + 1)).rejects.toMatchObject({ statusCode: 413 })
+  })
+})
