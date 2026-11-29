@@ -6,7 +6,7 @@ import { dirname, extname, join } from 'path'
 import { pipeline } from 'stream/promises'
 import { hasImportableCalendar } from '~~/server/utils/calendarImport'
 import { getDb } from '~~/server/utils/db'
-import { entityTypeToFolderType, resolveUniqueFolderName } from '~~/server/utils/folders'
+import { entityTypeToFolderType, importMapFolders, resolveUniqueFolderName } from '~~/server/utils/folders'
 import { STANDARD_CLASS_KEYS, STANDARD_RACE_KEYS } from '~~/server/utils/i18n-lookup'
 import { getUploadPath } from '~~/server/utils/paths'
 import {
@@ -913,6 +913,8 @@ export default defineEventHandler(async (event) => {
         for (const folder of manifest.folders) {
           const entityType = folder.entity_type as EntityFolderType
           if (!(FOLDER_ENTITY_TYPES as readonly string[]).includes(entityType)) continue
+          // Map folders are created with the maps (importMapFolders)
+          if (entityType === 'map') continue
           if (!isValidFolderName(folder.name)) continue
           const finalName = resolveUniqueFolderName(db, campaignId, entityType, folder.name)
           const easter = folder.easter_egg && isValidEasterEgg(folder.easter_egg) ? folder.easter_egg : null
@@ -1431,6 +1433,17 @@ export default defineEventHandler(async (event) => {
         idMapping.maps.set(map._exportId, result.lastInsertRowid as number)
         stats.mapsImported++
       }
+
+      const mapFoldersCreated = importMapFolders(
+        db,
+        campaignId,
+        manifest.folders,
+        manifest.maps.flatMap((map) => {
+          const mapId = idMapping.maps.get(map._exportId)
+          return mapId ? [{ mapId, folder_name: map.folder_name }] : []
+        }),
+      )
+      if (mapFoldersCreated > 0) stats.foldersImported = (stats.foldersImported ?? 0) + mapFoldersCreated
 
       // Second pass: update parent_map references
       const updateParent = db.prepare('UPDATE campaign_maps SET parent_map_id = ? WHERE id = ?')

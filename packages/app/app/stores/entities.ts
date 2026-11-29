@@ -5,7 +5,7 @@ import type { Lore } from '../../types/lore'
 import type { Player } from '../../types/player'
 import type { Faction } from '../../types/faction'
 import type { EntityGroup, GroupInfo } from '../../types/group'
-import type { EntityFolderWithCount } from '../../types/folder'
+import type { EntityFolderType, EntityFolderWithCount } from '../../types/folder'
 import { useNpcCounts } from '../composables/useNpcCounts'
 import { useFactionCounts } from '../composables/useFactionCounts'
 import { useItemCounts } from '../composables/useItemCounts'
@@ -95,9 +95,12 @@ export const useEntitiesStore = defineStore('entities', {
     withoutArchived: state => <T extends { id?: number, archived_at?: string | null }>(list: T[], keepId?: number | null): T[] => visible(state, list, keepId),
 
     // Folder count respecting the archive toggle. Falls back to the server count
-    // (which includes archived entities) while the entity list isn't loaded yet.
+    // (which includes archived entities) while the entity list isn't loaded yet,
+    // and for map folders: maps are not in this store and can't be archived.
     visibleFolderCount: state => (folder: EntityFolderWithCount): number => {
-      const collection = { npc: state.npcs, item: state.items, faction: state.factions, lore: state.lore }[folder.entity_type]
+      const lists: Partial<Record<EntityFolderType, Array<{ folder_id?: number | null, archived_at?: string | null }>>>
+        = { npc: state.npcs, item: state.items, faction: state.factions, lore: state.lore }
+      const collection = lists[folder.entity_type]
       if (!collection?.length) return folder.entity_count
       return collection.filter(e => e.folder_id === folder.id && (state.showArchived || !e.archived_at)).length
     },

@@ -7,6 +7,7 @@ import { join, basename } from 'path'
 import { ZipArchive } from 'archiver'
 import { PassThrough } from 'stream'
 import { getDb } from '~~/server/utils/db'
+import { exportMapFolders } from '~~/server/utils/folders'
 import { getUploadPath } from '~~/server/utils/paths'
 import { STANDARD_RACE_KEYS, STANDARD_CLASS_KEYS } from '~~/server/utils/i18n-lookup'
 import { isCompressibleImage, compressImage } from '~~/server/utils/image-compression'
@@ -24,6 +25,7 @@ import type {
   ExportSessionAudio,
   ExportAudioMarker,
   ExportCalendar,
+  ExportFolder,
   ExportMap,
   ExportMapMarker,
   ExportMapArea,
@@ -312,7 +314,7 @@ export default defineEventHandler(async (event) => {
 
   // Folder list referenced by exported entities. Phase 1 emits parent_name as
   // null; the field is part of the contract for forward-compat with nesting.
-  const exportFolders: { entity_type: 'npc' | 'item' | 'faction' | 'lore', name: string, parent_name: null, color: string | null, icon: string | null, easter_egg: string | null }[] = []
+  const exportFolders: ExportFolder[] = []
   for (const folder of folderById.values()) {
     exportFolders.push({
       entity_type: folder.entity_type as 'npc' | 'item' | 'faction' | 'lore',
@@ -851,7 +853,7 @@ export default defineEventHandler(async (event) => {
       .prepare(
         `
       SELECT id, name, description, image_url, parent_map_id, version_name,
-             default_zoom, min_zoom, max_zoom, scale_value, scale_unit, created_at, updated_at
+             default_zoom, min_zoom, max_zoom, scale_value, scale_unit, folder_id, created_at, updated_at
       FROM campaign_maps
       WHERE campaign_id = ? AND deleted_at IS NULL
     `,
@@ -868,9 +870,13 @@ export default defineEventHandler(async (event) => {
       max_zoom: number | null
       scale_value: number | null
       scale_unit: string | null
+      folder_id: number | null
       created_at: string
       updated_at: string
     }>
+
+    const mapFolders = exportMapFolders(db, campaignId, maps)
+    exportFolders.push(...mapFolders.folders)
 
     maps.forEach((m, i) => {
       mapExportIdMap.set(m.id, `map:${i + 1}`)
@@ -890,6 +896,7 @@ export default defineEventHandler(async (event) => {
         max_zoom: m.max_zoom || undefined,
         scale_value: m.scale_value || undefined,
         scale_unit: m.scale_unit || undefined,
+        folder_name: mapFolders.folderNameByMapId.get(m.id),
         created_at: m.created_at,
         updated_at: m.updated_at,
       }

@@ -17,7 +17,8 @@ export default defineEventHandler((event): EntityFolderWithCount[] => {
   const db = getDb()
 
   // Count via entity_id NOT NULL so soft-deleted entities don't inflate the
-  // number. parent_folder_id ordering puts roots first; phase 2 caller can
+  // number. A folder holds entities or maps, never both, so the two joins
+  // don't multiply. parent_folder_id ordering puts roots first; phase 2 caller can
   // build the tree from this flat list.
   return db.prepare(`
     SELECT
@@ -31,9 +32,10 @@ export default defineEventHandler((event): EntityFolderWithCount[] => {
       f.easter_egg,
       f.created_at,
       f.updated_at,
-      COUNT(e.id) AS entity_count
+      COUNT(e.id) + COUNT(m.id) AS entity_count
     FROM entity_folders f
     LEFT JOIN entities e ON e.folder_id = f.id AND e.deleted_at IS NULL
+    LEFT JOIN campaign_maps m ON m.folder_id = f.id AND m.deleted_at IS NULL
     WHERE f.campaign_id = ? AND f.entity_type = ? AND f.deleted_at IS NULL
     GROUP BY f.id
     ORDER BY f.name COLLATE NOCASE
